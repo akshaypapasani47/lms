@@ -5,6 +5,9 @@ import openpyxl
 import xlrd
 import xlwt
 
+import logging
+logger = logging.getLogger(__name__)
+
 from xlutils.copy import copy as xl_copy
 
 from django.contrib import messages
@@ -1249,20 +1252,23 @@ def access_lab(request, lab_id):
             lab_id=lab_id,
         )
 
-    if environment.status not in {
-        "READY",
-        "RUNNING",
-    }:
-        messages.warning(
-            request,
-            f"Your lab environment is currently "
-            f"{environment.get_status_display()}.",
-        )
+    # if environment.status not in {
+    #     "READY",
+    #     "RUNNING",
+    # }:
+    #     messages.warning(
+    #         request,
+    #         f"Your lab environment is currently "
+    #         f"{environment.get_status_display()}.",
+    #     )
 
-        return redirect(
-            "virtuallab:lab_overview",
-            lab_id=lab_id,
-        )
+    #     return redirect(
+    #         "virtuallab:lab_overview",
+    #         lab_id=lab_id,
+    #     )
+
+    # Let the session service verify and recover the Docker
+    # environment instead of trusting the database status alone.
 
     client_ip = request.META.get(
         "REMOTE_ADDR"
@@ -1287,6 +1293,27 @@ def access_lab(request, lab_id):
             "virtuallab:lab_overview",
             lab_id=lab_id,
         )
+
+    
+    except RuntimeError:
+        logger.exception(
+            "Virtual Lab environment recovery failed "
+            "for student %s and lab %s",
+            request.user.id,
+            lab.id,
+        )
+
+        messages.error(
+            request,
+            "Your Virtual Lab could not be started. "
+            "Please try again or contact your administrator.",
+        )
+
+        return redirect(
+            "virtuallab:lab_overview",
+            lab_id=lab_id,
+        )
+
 
     return redirect(
         "virtuallab:lab_session",

@@ -1,0 +1,112 @@
+Picked up JAVA_TOOL_OPTIONS: -Dorg.jline.terminal.providers=exec
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/apache-hive-4.2.1-bin/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-3.4.3/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Picked up JAVA_TOOL_OPTIONS: -Dorg.jline.terminal.providers=exec
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/apache-hive-4.2.1-bin/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-3.4.3/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Connecting to jdbc:hive2://localhost:10000/default
+Connected to: Apache Hive (version 4.2.1)
+Driver: Hive JDBC (version 4.2.1)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+INSERT OVERWRITE DIRECTORY '/user/test/lms_hive_export'
+
+ROW FORMAT DELIMITED
+
+FIELDS TERMINATED BY ','
+0: jdbc:hive2://localhost:10000/default> INSERT OVERWRITE DIRECTORY '/user/test/lms_hive_export'
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> ROW FORMAT DELIMITED
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> FIELDS TERMINATED BY ','
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> SELECT
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     region,
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     SUM(quantity) AS total_quantity,
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     SUM(quantity * unit_price) AS total_revenue
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> FROM lms_ui_test.sales_test
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> GROUP BY region
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> ORDER BY region;
+INFO  : Compiling command(queryId=root_20261030050043_9676da95-5efc-475b-9f1a-c38f993b0c35): INSERT OVERWRITE DIRECTORY '/user/test/lms_hive_export'
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+SELECT
+region,
+SUM(quantity) AS total_quantity,
+SUM(quantity * unit_price) AS total_revenue
+FROM lms_ui_test.sales_test
+GROUP BY region
+ORDER BY region
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:region, type:string, comment:null), FieldSchema(name:total_quantity, type:bigint, comment:null), FieldSchema(name:total_revenue, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261030050043_9676da95-5efc-475b-9f1a-c38f993b0c35); Time taken: 0.305 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261030050043_9676da95-5efc-475b-9f1a-c38f993b0c35): INSERT OVERWRITE DIRECTORY '/user/test/lms_hive_export'
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+SELECT
+region,
+SUM(quantity) AS total_quantity,
+SUM(quantity * unit_price) AS total_revenue
+FROM lms_ui_test.sales_test
+GROUP BY region
+ORDER BY region
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261030050043_9676da95-5efc-475b-9f1a-c38f993b0c35
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local1610900879_0004
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-10-30 05:00:45,449 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 0.79 sec
+INFO  : MapReduce Total cumulative CPU time: 790 msec
+INFO  : Ended Job = job_local1610900879_0004
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local1848971581_0005
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-10-30 05:00:47,020 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.25 sec
+INFO  : MapReduce Total cumulative CPU time: 250 msec
+INFO  : Ended Job = job_local1848971581_0005
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/test/lms_hive_export from hdfs://localhost:9000/user/test/lms_hive_export/.hive-staging_hive_2026-10-30_05-00-43_717_6815563604573193040-6/-ext-10000
+INFO  : Time taken to move files:	 23 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 0.79 sec   HDFS Read: 4424 HDFS Write: 2370 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2:  Cumulative CPU: 0.25 sec   HDFS Read: 4424 HDFS Write: 2402 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 1 seconds 40 msec
+INFO  : Completed executing command(queryId=root_20261030050043_9676da95-5efc-475b-9f1a-c38f993b0c35); Time taken: 3.149 seconds
+No rows affected (3.482 seconds)
+0: jdbc:hive2://localhost:10000/default> 
+Closing: 0: jdbc:hive2://localhost:10000/default

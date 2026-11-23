@@ -58,20 +58,19 @@
                 </div>
 
 
-                <div class="hpc-brand-text">
-
-                    <div class="hpc-brand-title">
-                        HPC E-Learning Platform
-                    </div>
-
-                    <div class="hpc-brand-subtitle">
-                        HIGH PERFORMANCE COMPUTING • DIGITAL LEARNING
-                    </div>
-
-                </div>
+                
 
             </a>
 
+        </div>
+
+
+
+        <div class="hpc-brand-text hpc-brand-text-center">
+            <div class="hpc-brand-title">HPC E-Learning Platform</div>
+            <div class="hpc-brand-subtitle">
+                HIGH PERFORMANCE COMPUTING • DIGITAL LEARNING
+            </div>
         </div>
 
 
@@ -186,3 +185,55 @@
     <div class="hpc-header-energy"></div>
 
 </nav>
+
+<script>
+(function () {
+    function positionBrandText() {
+        const header = document.querySelector(
+            "nav.hpc-header .hpc-header-inner"
+        );
+        const logos = document.querySelector(
+            "nav.hpc-header .hpc-brand-logos"
+        );
+        const actions = document.querySelector(
+            "nav.hpc-header .hpc-header-right"
+        );
+        const brandText = document.querySelector(
+            "nav.hpc-header .hpc-brand-text"
+        );
+
+        if (!header || !logos || !actions || !brandText) return;
+
+        /* Keep the existing separate-row layout on small screens */
+        if (window.innerWidth <= 650) {
+            brandText.style.left = "";
+            brandText.style.maxWidth = "";
+            return;
+        }
+
+        const headerRect = header.getBoundingClientRect();
+        const logosRect = logos.getBoundingClientRect();
+        const actionsRect = actions.getBoundingClientRect();
+
+        /* Find the available space between the logos and right buttons */
+        const gapStart = logosRect.right;
+        const gapEnd = actionsRect.left;
+        const gapWidth = Math.max(0, gapEnd - gapStart);
+
+        /* Center the title precisely inside that space */
+        const centerX = (gapStart + gapEnd) / 2 - headerRect.left;
+
+        brandText.style.left = centerX + "px";
+        brandText.style.maxWidth = Math.max(0, gapWidth - 24) + "px";
+    }
+
+    positionBrandText();
+
+    window.addEventListener("load", positionBrandText);
+    window.addEventListener("resize", positionBrandText);
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(positionBrandText);
+    }
+})();
+</script>

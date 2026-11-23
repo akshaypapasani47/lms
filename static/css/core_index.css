@@ -5167,3 +5167,365 @@ html[data-theme="light"]
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   C-DAC LMS DASHBOARD — TYPOGRAPHY & UI REFINEMENT
+   ========================================================= */
+
+.lms-home-shell {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+}
+
+/* Main welcome heading */
+.lms-dashboard-heading h1 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+}
+
+.lms-dashboard-heading h1 span {
+    font-weight: 800;
+}
+
+.lms-dashboard-heading p {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 680px;
+    font-weight: 400;
+}
+
+/* Small section labels */
+.lms-eyebrow,
+.lms-session-label,
+.lms-section-kicker {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+}
+
+/* Session card */
+.lms-session-value {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.lms-session-meta {
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Section headings */
+.lms-section-head h2 {
+    font-size: clamp(22px, 2vw, 27px);
+    line-height: 1.3;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+/* Workspace cards */
+.lms-command-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+    line-height: 1.5;
+}
+
+.lms-command-content h3 {
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    margin-top: 7px;
+    margin-bottom: 8px;
+}
+
+.lms-command-content p {
+    font-size: 14px;
+    line-height: 1.75;
+    font-weight: 400;
+    max-width: 340px;
+}
+
+/* Command card icons */
+.lms-command-icon {
+    font-size: 25px;
+}
+
+/* Snapshot cards */
+.lms-snapshot-top span {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.lms-snapshot-value {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.lms-snapshot-value.snapshot-word {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+}
+
+.lms-snapshot-caption {
+    font-size: 13px;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+/* News and events */
+.lms-feed-type {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.lms-feed-title {
+    font-size: 18px;
+    line-height: 1.45;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.lms-feed-summary {
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+.lms-feed-footer {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.lms-feed-status {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+/* Empty news state */
+.lms-empty-feed h3 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.lms-empty-feed p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Dashboard footer */
+.lms-home-footer {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+/* Consistent workspace spacing */
+.lms-section {
+    margin-bottom: 38px;
+}
+
+.lms-section-head {
+    margin-bottom: 22px;
+}
+
+.lms-command-grid {
+    gap: 20px;
+}
+
+.lms-snapshot-grid {
+    gap: 18px;
+}
+
+.lms-feed-grid {
+    gap: 20px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .lms-dashboard-heading h1 {
+        font-size: 32px;
+    }
+
+    .lms-section-head h2 {
+        font-size: 24px;
+    }
+
+    .lms-command-content h3 {
+        font-size: 19px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .lms-home-shell {
+        font-size: 14px;
+    }
+
+    .lms-dashboard-heading h1 {
+        font-size: 27px;
+        letter-spacing: -0.7px;
+    }
+
+    .lms-dashboard-heading p {
+        font-size: 14px;
+    }
+
+    .lms-section-head h2 {
+        font-size: 22px;
+    }
+
+    .lms-command-content h3 {
+        font-size: 18px;
+    }
+
+    .lms-command-content p {
+        font-size: 13px;
+    }
+
+    .lms-snapshot-value {
+        font-size: 29px;
+    }
+
+    .lms-feed-title {
+        font-size: 17px;
+    }
+
+    .lms-feed-summary {
+        font-size: 13px;
+    }
+
+    .lms-section {
+        margin-bottom: 28px;
+    }
+}
+
+
+
+/* =========================================================
+   SYSTEM SNAPSHOT — UI REFINEMENT
+   ========================================================= */
+
+.lms-snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.lms-snapshot-card {
+    min-width: 0;
+    min-height: 185px;
+    padding: 23px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 16px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lms-snapshot-card:hover {
+    transform: translateY(-4px);
+}
+
+.lms-snapshot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.lms-snapshot-top span {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+    line-height: 1.5;
+}
+
+.lms-snapshot-top i {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.lms-snapshot-value {
+    font-size: clamp(32px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.lms-snapshot-value.snapshot-word {
+    font-size: clamp(25px, 2.3vw, 30px);
+    letter-spacing: -0.5px;
+}
+
+.lms-snapshot-caption {
+    font-size: 13px;
+    line-height: 1.65;
+    font-weight: 450;
+    max-width: 260px;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .lms-snapshot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .lms-snapshot-card {
+        min-height: 175px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .lms-snapshot-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .lms-snapshot-card {
+        min-height: 155px;
+        padding: 20px;
+    }
+
+    .lms-snapshot-value {
+        font-size: 32px;
+    }
+
+    .lms-snapshot-value.snapshot-word {
+        font-size: 27px;
+    }
+
+    .lms-snapshot-caption {
+        font-size: 13px;
+    }
+}

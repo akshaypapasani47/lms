@@ -1,8 +1,9 @@
 import uuid
 from pathlib import Path
 import secrets
+import shlex
 import docker
-from docker.errors import DockerException, ImageNotFound
+from docker.errors import DockerException, ImageNotFound, NotFound
 
 from django.conf import settings
 from django.db import transaction
@@ -18,11 +19,14 @@ class VirtualLabAccessService:
     @staticmethod
     def has_active_access(student, lab):
 
+        
         return VirtualLabAccessRequest.objects.filter(
             student=student,
             lab=lab,
             status="APPROVED",
+            is_active=True,
         ).exists()
+
 
 
     @staticmethod
@@ -367,16 +371,82 @@ class VirtualLabEnvironmentService:
             )
 
 
+        
         # -------------------------------------------------
-        # Already provisioned
+        # Recover an existing Docker container when possible
         # -------------------------------------------------
 
-        if environment.status in {
-            "READY",
-            "RUNNING",
-        } and environment.container_id:
+        if environment.container_id:
+            try:
+                client = (
+                    VirtualLabEnvironmentService
+                    ._get_docker_client()
+                )
 
-            return environment
+                existing_container = client.containers.get(
+                    environment.container_id
+                )
+                existing_container.reload()
+
+                was_running = (
+                    existing_container.status == "running"
+                )
+
+                if not was_running:
+                    existing_container.start()
+                    existing_container.reload()
+
+                if existing_container.status != "running":
+                    raise RuntimeError(
+                        "Docker container did not reach the running state."
+                    )
+
+                environment.container_name = existing_container.name
+                environment.status = "READY"
+
+                update_fields = [
+                    "container_name",
+                    "status",
+                    "updated_at",
+                ]
+
+                if not was_running:
+                    environment.last_started_at = timezone.now()
+                    update_fields.append("last_started_at")
+
+                environment.save(update_fields=update_fields)
+
+                return environment
+
+            
+            
+            except NotFound:
+                # The recorded Docker container no longer exists.
+                # Recreate it using the lab's configured image.
+
+                environment.container_id = ""
+                environment.container_name = ""
+                environment.status = "PROVISIONING"
+
+                environment.save(
+                    update_fields=[
+                        "container_id",
+                        "container_name",
+                        "status",
+                        "updated_at",
+                    ]
+                )
+
+
+            except Exception as exc:
+                # Do not create a duplicate container if recovery
+                # failed for a reason other than a missing container.
+                raise RuntimeError(
+                    "Unable to recover the existing Docker container "
+                    f"for environment {environment.id}: {exc}"
+                ) from exc
+
+
 
 
         # -------------------------------------------------
@@ -413,10 +483,19 @@ class VirtualLabEnvironmentService:
             # Workspace
             # -------------------------------------------------
 
-            workspace_path = (
-                VirtualLabEnvironmentService
-                ._get_workspace_path(environment)
-            )
+            
+            if environment.workspace_path:
+                workspace_path = Path(environment.workspace_path)
+                workspace_path.mkdir(
+                    parents=True,
+                    exist_ok=True,
+                )
+            else:
+                workspace_path = (
+                    VirtualLabEnvironmentService
+                    ._get_workspace_path(environment)
+                )
+
 
 
             # -------------------------------------------------
@@ -473,7 +552,10 @@ class VirtualLabEnvironmentService:
                     "--ServerApp.root_dir=/workspace",
                     f"--IdentityProvider.token={jupyter_token}",
                 ]
-
+                container_ports = None
+            elif lab.lab_type == "BIG_DATA":
+                # Start this student's HDFS automatically; HDFS data persists in /workspace.
+                container_command = ["/usr/local/bin/start-bigdata-lab.sh"]
                 container_ports = None
             else:
                 container_command = [
@@ -485,6 +567,7 @@ class VirtualLabEnvironmentService:
 
 
             # -------------------------------------------------
+
             # Create container
             # -------------------------------------------------
 
@@ -509,6 +592,8 @@ class VirtualLabEnvironmentService:
                 },
 
                 mem_limit=f"{lab.allocated_ram}m",
+
+                restart_policy={"Name": "unless-stopped"},
 
                 labels={
                     "lms.virtual_lab": str(lab.id),
@@ -642,15 +727,18 @@ class VirtualLabSessionService:
         # ACCESS STATE
         # -------------------------------------------------
 
+        
         has_access = (
             VirtualLabAccessRequest.objects
             .filter(
                 student=student,
                 lab=lab,
                 status="APPROVED",
+                is_active=True,
             )
             .exists()
         )
+
 
         if not has_access:
             raise ValueError(
@@ -677,15 +765,25 @@ class VirtualLabSessionService:
                 "has not been provisioned yet."
             )
 
+        
+        # -------------------------------------------------
+        # VERIFY AND RECOVER DOCKER ENVIRONMENT
+        # -------------------------------------------------
+
+        environment = (
+            VirtualLabEnvironmentService
+            .provision_environment(environment)
+        )
+
         if environment.status not in {
             "READY",
             "RUNNING",
         }:
             raise ValueError(
-                "Your virtual lab environment "
-                f"is not ready. Current status: "
-                f"{environment.status}."
+                "Your virtual lab environment could not be started. "
+                f"Current status: {environment.status}."
             )
+
 
         # -------------------------------------------------
         # EXISTING ACTIVE SESSION
@@ -817,7 +915,12 @@ class VirtualLabTerminalService:
         "ls -l",
         "python --version",
         "python -V",
+        "python3 --version",
         "pip --version",
+        "pip show pyspark",
+        "java -version",
+        "spark-submit --version",
+        "pyspark --version",
         "whoami",
     }
 
@@ -857,7 +960,6 @@ class VirtualLabTerminalService:
 
     @staticmethod
     def _validate_python_command(command):
-
         parts = command.strip().split()
 
         if len(parts) != 2:
@@ -868,18 +970,78 @@ class VirtualLabTerminalService:
 
         filename = parts[1].strip()
 
-        if not filename:
-            return None
-
         if (
-            "/" in filename
+            not filename
+            or "/" in filename
             or "\\" in filename
             or ".." in filename
             or not filename.endswith(".py")
+            or not all(
+                char.isalnum() or char in "._-"
+                for char in filename
+            )
         ):
             return None
 
         return filename
+
+    @staticmethod
+    def _validate_bigdata_command(command):
+        """Return a safe argv list for supported Hadoop/HDFS commands, else None."""
+        try:
+            parts = shlex.split(command, posix=True)
+        except ValueError:
+            return None
+
+        if not parts:
+            return None
+
+        if parts in (
+            ["hadoop", "version"],
+            ["hdfs", "version"],
+            ["hdfs", "dfsadmin", "-report"],
+        ):
+            return parts
+
+        if len(parts) >= 3 and parts[:2] == ["hdfs", "dfs"]:
+            minimum_tokens = {
+                "-ls": 3,
+                "-mkdir": 4,
+                "-put": 5,
+                "-copyFromLocal": 5,
+                "-get": 5,
+                "-copyToLocal": 5,
+                "-cat": 4,
+                "-head": 4,
+                "-tail": 4,
+                "-du": 4,
+                "-count": 4,
+                "-stat": 4,
+                "-test": 5,
+                "-rm": 4,
+                "-rmdir": 4,
+                "-cp": 5,
+                "-mv": 5,
+                "-touchz": 4,
+                "-appendToFile": 5,
+                "-getmerge": 5,
+            }
+            operation = parts[2]
+            if operation in minimum_tokens and len(parts) >= minimum_tokens[operation]:
+                return parts
+
+        examples_jar = (
+            "/opt/hadoop/share/hadoop/mapreduce/"
+            "hadoop-mapreduce-examples-3.4.3.jar"
+        )
+        if (
+            len(parts) >= 6
+            and parts[0:3] == ["hadoop", "jar", examples_jar]
+            and parts[3] == "wordcount"
+        ):
+            return parts
+
+        return None
 
     @staticmethod
     def execute_command(
@@ -904,11 +1066,20 @@ class VirtualLabTerminalService:
             ._validate_python_command(command)
         )
 
+        lab_type = getattr(
+            environment.lab,
+            "lab_type",
+            "",
+        )
 
-        
-        # HPC labs need normal Linux shell commands.
-        # Keep the existing allowlist for other labs.
-        if environment.lab.lab_type == "HPC":
+        bigdata_command = (
+            VirtualLabTerminalService._validate_bigdata_command(command)
+            if lab_type == "BIG_DATA"
+            else None
+        )
+
+        # HPC keeps its existing Linux shell execution.
+        if lab_type == "HPC":
             if len(command) > 1000:
                 raise ValueError(
                     "Command exceeds the 1000-character limit."
@@ -922,65 +1093,45 @@ class VirtualLabTerminalService:
                 command,
             ]
 
+        # Read-only, explicitly allowed commands.
         elif command in (
-            VirtualLabTerminalService
-            .ALLOWED_SIMPLE_COMMANDS
+            VirtualLabTerminalService.ALLOWED_SIMPLE_COMMANDS
         ):
-
             exec_command = [
                 "/bin/sh",
                 "-lc",
                 command,
             ]
 
+        elif lab_type == "BIG_DATA" and bigdata_command:
+            exec_command = [
+                "/usr/bin/timeout",
+                "120s",
+                *bigdata_command,
+            ]
+
+        # Run a validated Python script from /workspace.
         elif python_filename:
+            timeout_seconds = (
+                120 if lab_type == "BIG_DATA" else 10
+            )
 
             exec_command = [
                 "/bin/sh",
                 "-lc",
                 (
-                    "timeout 10s "
+                    f"timeout {timeout_seconds}s "
                     "python "
                     f"'/workspace/{python_filename}'"
                 ),
             ]
 
         else:
-
             raise ValueError(
                 "Command is not allowed in this terminal version."
             )
 
 
-
-        if command in (
-            VirtualLabTerminalService
-            .ALLOWED_SIMPLE_COMMANDS
-        ):
-
-            exec_command = [
-                "/bin/sh",
-                "-lc",
-                command,
-            ]
-
-        elif python_filename:
-
-            exec_command = [
-                "/bin/sh",
-                "-lc",
-                (
-                    "timeout 10s "
-                    "python "
-                    f"'/workspace/{python_filename}'"
-                ),
-            ]
-
-        else:
-
-            raise ValueError(
-                "Command is not allowed in this terminal version."
-            )
 
         try:
 

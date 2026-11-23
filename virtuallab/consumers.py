@@ -11,7 +11,10 @@ from docker.errors import DockerException, NotFound
 from channels.generic.websocket import WebsocketConsumer
 
 from .models import VirtualLab, LabSession
-from .services import VirtualLabSessionService
+from .services import (
+    VirtualLabEnvironmentService,
+    VirtualLabSessionService,
+)
 
 
 class VirtualLabTerminalConsumer(WebsocketConsumer):
@@ -60,12 +63,18 @@ class VirtualLabTerminalConsumer(WebsocketConsumer):
                 self.close(code=4004)
                 return
 
-            if self.environment.status not in {"READY", "RUNNING"}:
-                self.close(code=4005)
-                return
-
-            if not self.environment.container_id:
-                self.close(code=4006)
+                        # Recover the environment before opening the terminal.
+            try:
+                self.environment = (
+                    VirtualLabEnvironmentService
+                    .provision_environment(self.environment)
+                )
+            except Exception as exc:
+                print(
+                    "VIRTUAL LAB TERMINAL RECOVERY ERROR:",
+                    exc,
+                )
+                self.close(code=4009)
                 return
 
             self.client = docker.from_env()
@@ -129,19 +138,43 @@ class VirtualLabTerminalConsumer(WebsocketConsumer):
 
     def create_shell(self):
         """Create a real interactive bash process with a PTY."""
+        username = self.scope["user"].get_username()
+
+        # Keep the username safe for terminal prompt display
+        username = re.sub(r"[^a-zA-Z0-9_.-]", "_", username)
         self.exec_id = self.client.api.exec_create(
             self.container.id,
             cmd=[
                 "/bin/bash",
-                "--login",
+                "--noprofile",
+                "--norc",
                 "-c",
-                "cd /workspace && exec /bin/bash --login",
+                'cd /workspace && '
+                'printf \'PS1="%s"\\n\' "$LMS_PROMPT" '
+                '> "/tmp/lms-terminal-{username}.bashrc" && '
+                'exec /bin/bash --noprofile '
+                '--rcfile "/tmp/lms-terminal-{username}.bashrc" -i',
             ],
             stdin=True,
             tty=True,
             environment={
+                "LMS_PROMPT": f"{username}@bigdata-lab:\\w$ ",
                 "TERM": "xterm-256color",
                 "COLORTERM": "truecolor",
+                "PATH": "/opt/hive/bin:/opt/hadoop/bin:/opt/hadoop/sbin:/usr/lib/jvm/java-21-openjdk-amd64/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "JAVA_HOME": "/usr/lib/jvm/java-21-openjdk-amd64",
+                "HADOOP_HOME": "/opt/hadoop",
+                "HADOOP_COMMON_HOME": "/opt/hadoop",
+                "HADOOP_HDFS_HOME": "/opt/hadoop",
+                "HADOOP_MAPRED_HOME": "/opt/hadoop",
+                "HADOOP_YARN_HOME": "/opt/hadoop",
+                "HADOOP_CONF_DIR": "/opt/hadoop/etc/hadoop",
+                "HIVE_HOME": "/opt/hive",
+                "HIVE_CONF_DIR": "/opt/hive/conf",
+                "MRJOB_VENV": "/opt/mrjob-venv",
+                "MRJOB_PYTHON": "/opt/mrjob-venv/bin/python",
+                "PYSPARK_PYTHON": "python3",
+                "PYSPARK_DRIVER_PYTHON": "python3",
             },
         )["Id"]
 
@@ -334,15 +367,18 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
                 self.close(code=4004)
                 return
 
-            if self.environment.status not in {
-                "READY",
-                "RUNNING",
-            }:
-                self.close(code=4005)
-                return
-
-            if not self.environment.container_id:
-                self.close(code=4006)
+                        # Recover the environment before opening the code runner.
+            try:
+                self.environment = (
+                    VirtualLabEnvironmentService
+                    .provision_environment(self.environment)
+                )
+            except Exception as exc:
+                print(
+                    "VIRTUAL LAB CODE RUNNER RECOVERY ERROR:",
+                    exc,
+                )
+                self.close(code=4009)
                 return
 
             self.client = docker.from_env()
@@ -443,12 +479,25 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
                 mpi_processes = data.get("mpi_processes", 4)
                 openmp_threads = data.get("openmp_threads", 4)
 
+                hdfs_input_path = data.get("hdfs_input_path", "")
+                hdfs_output_path = data.get("hdfs_output_path", "")
+                streaming_mapper_path = data.get("streaming_mapper_path", "")
+                streaming_reducer_path = data.get("streaming_reducer_path", "")
+                streaming_combiner_path = data.get("streaming_combiner_path", "")
+                mapreduce_reducers = data.get("mapreduce_reducers", 1)
+
                 self.start_program(
                     path,
                     content,
                     mpi_processes=mpi_processes,
                     execution_mode=execution_mode,
                     openmp_threads=openmp_threads,
+                    hdfs_input_path=hdfs_input_path,
+                    hdfs_output_path=hdfs_output_path,
+                    streaming_mapper_path=streaming_mapper_path,
+                    streaming_reducer_path=streaming_reducer_path,
+                    streaming_combiner_path=streaming_combiner_path,
+                    mapreduce_reducers=mapreduce_reducers,
                 )
 
             except Exception as exc:
@@ -500,14 +549,27 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
         mpi_processes=4,
         execution_mode="normal",
         openmp_threads=4,
+        hdfs_input_path="",
+        hdfs_output_path="",
+        streaming_mapper_path="",
+        streaming_reducer_path="",
+        streaming_combiner_path="",
+        mapreduce_reducers=1,
     ):
 
+        lab_type = getattr(self.lab, "lab_type", "")
 
-        is_hpc_lab = (
-            getattr(self.lab, "lab_type", "") == "HPC"
-        )
+        is_hpc_lab = lab_type == "HPC"
+        is_big_data_lab = lab_type == "BIG_DATA"
 
-        allowed_modes = {"normal", "mpi", "openmp"}
+        allowed_modes = {
+            "normal",
+            "mpi",
+            "openmp",
+            "mapreduce",   # Native Hadoop Java MapReduce API
+            "streaming",   # Hadoop Streaming: Python or shell mapper/reducer
+            "mrjob",       # Python MRJob framework, including multi-step jobs
+        }
 
         if not isinstance(execution_mode, str):
             raise ValueError("Invalid execution mode.")
@@ -517,8 +579,19 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
         if execution_mode not in allowed_modes:
             raise ValueError("Unsupported execution mode.")
 
-        # Keep all non-HPC labs on their existing normal mode.
-        if not is_hpc_lab:
+        if is_hpc_lab:
+            if execution_mode in {"mapreduce", "streaming", "mrjob"}:
+                raise ValueError(
+                    "Hadoop MapReduce, Streaming and MRJob are available only in Big Data Lab."
+                )
+
+        elif is_big_data_lab:
+            if execution_mode in {"mpi", "openmp"}:
+                raise ValueError(
+                    "MPI and OpenMP modes are available only in HPC Lab."
+                )
+
+        else:
             execution_mode = "normal"
 
         try:
@@ -568,6 +641,144 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
                 "This file type cannot be executed."
             )
 
+        # Resolve the student workspace once. All submitted program paths
+        # must remain inside this workspace before they are used by Docker.
+        workspace = Path(
+            self.environment.workspace_path
+        ).resolve()
+
+        hadoop_modes = {"mapreduce", "streaming", "mrjob"}
+
+        def validate_hdfs_path(value, field_name):
+            if not isinstance(value, str):
+                raise ValueError(f"{field_name} must be a valid HDFS path.")
+
+            value = value.strip()
+
+            if (
+                len(value) > 512
+                or not value.startswith("/user/")
+                or value.endswith("/")
+            ):
+                raise ValueError(
+                    f"{field_name} must be an absolute path under /user/."
+                )
+
+            components = value.split("/")[2:]
+            allowed_characters = (
+                "abcdefghijklmnopqrstuvwxyz"
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                "0123456789_.-"
+            )
+
+            if not components or any(
+                not component
+                or component in {".", ".."}
+                or any(character not in allowed_characters for character in component)
+                for component in components
+            ):
+                raise ValueError(
+                    f"{field_name} contains invalid HDFS path characters."
+                )
+
+            return value
+
+        def resolve_streaming_script(value, field_name, required=True):
+            if not isinstance(value, str):
+                raise ValueError(f"{field_name} must be a workspace-relative file path.")
+
+            value = value.strip().replace("\\", "/")
+            if not value and not required:
+                return None
+            if not value or value.startswith("/"):
+                raise ValueError(f"{field_name} must be a workspace-relative file path.")
+
+            candidate = (workspace / value).resolve()
+            try:
+                candidate.relative_to(workspace)
+            except ValueError as exc:
+                raise ValueError(f"{field_name} must stay inside /workspace.") from exc
+
+            if not candidate.is_file():
+                raise ValueError(f"{field_name} was not found: {value}")
+
+            if candidate.suffix.lower() not in {".py", ".sh"}:
+                raise ValueError(f"{field_name} must be a .py or .sh file.")
+
+            # Hadoop Streaming uses commas and # to parse -files aliases.
+            if any(ch in value for ch in [",", "#", "\n", "\r"]):
+                raise ValueError(f"{field_name} contains an unsupported character.")
+
+            return value
+
+        if execution_mode in hadoop_modes:
+            if not is_big_data_lab:
+                raise ValueError(
+                    "Hadoop execution modes are available only in Big Data Lab."
+                )
+
+            hdfs_input_path = validate_hdfs_path(
+                hdfs_input_path, "HDFS input path"
+            )
+            hdfs_output_path = validate_hdfs_path(
+                hdfs_output_path, "HDFS output path"
+            )
+
+            if (
+                hdfs_input_path == hdfs_output_path
+                or hdfs_output_path.startswith(hdfs_input_path + "/")
+                or hdfs_input_path.startswith(hdfs_output_path + "/")
+            ):
+                raise ValueError(
+                    "HDFS input and output paths must be separate."
+                )
+
+        if execution_mode == "mapreduce" and extension != ".java":
+            raise ValueError(
+                "Native Hadoop MapReduce mode requires a Java source file."
+            )
+
+        if execution_mode == "mrjob" and extension != ".py":
+            raise ValueError("MRJob mode requires a Python .py file.")
+
+        streaming_mapper_relative = None
+        streaming_reducer_relative = None
+        streaming_combiner_relative = None
+
+        if execution_mode == "streaming":
+            if extension not in {".py", ".sh"}:
+                raise ValueError(
+                    "Hadoop Streaming mode requires a .py or .sh editor file."
+                )
+
+            streaming_mapper_relative = resolve_streaming_script(
+                streaming_mapper_path, "Mapper script"
+            )
+            streaming_reducer_relative = resolve_streaming_script(
+                streaming_reducer_path, "Reducer script"
+            )
+            streaming_combiner_relative = resolve_streaming_script(
+                streaming_combiner_path, "Combiner script", required=False
+            )
+
+            if isinstance(mapreduce_reducers, bool):
+                raise ValueError("Reducer count must be 1, 2, or 4.")
+            try:
+                mapreduce_reducers = int(mapreduce_reducers)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("Reducer count must be 1, 2, or 4.") from exc
+            if mapreduce_reducers not in {1, 2, 4}:
+                raise ValueError("Reducer count must be 1, 2, or 4.")
+
+        # Hadoop scripts are executed in a single-node YARN environment.
+        # The same command prefix is used in each Hadoop execution branch.
+        hadoop_environment = (
+            "export HADOOP_HOME=/opt/hadoop-3.4.3; "
+            'export HADOOP_CONF_DIR="$HADOOP_HOME/etc/hadoop"; '
+            'export PATH="$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH"; '
+            "unset HADOOP_PREFIX; "
+        )
+
         if (
             is_hpc_lab
             and execution_mode != "normal"
@@ -578,10 +789,6 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
             )
 
         
-
-        workspace = Path(
-            self.environment.workspace_path
-        ).resolve()
 
         requested_file = (
             workspace / relative_path
@@ -632,17 +839,135 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
         # BUILD EXECUTION COMMAND
         # -----------------------------------------------------
 
+        def build_streaming_command():
+            stage_dir = "/tmp/vlab_streaming_" + uuid.uuid4().hex
+            mapper_source = "/workspace/" + streaming_mapper_relative
+            reducer_source = "/workspace/" + streaming_reducer_relative
+            mapper_ext = Path(streaming_mapper_relative).suffix.lower()
+            reducer_ext = Path(streaming_reducer_relative).suffix.lower()
+            mapper_alias = "mapper" + mapper_ext
+            reducer_alias = "reducer" + reducer_ext
+
+            copy_commands = [
+                f"mkdir -p {shlex.quote(stage_dir)}",
+                f"cp {shlex.quote(mapper_source)} {shlex.quote(stage_dir + '/' + mapper_alias)}",
+                f"cp {shlex.quote(reducer_source)} {shlex.quote(stage_dir + '/' + reducer_alias)}",
+            ]
+            distributed_files = [mapper_alias, reducer_alias]
+
+            mapper_executable = "python3" if mapper_ext == ".py" else "bash"
+            reducer_executable = "python3" if reducer_ext == ".py" else "bash"
+            mapper_command = f"{mapper_executable} {mapper_alias} mapper"
+            reducer_command = f"{reducer_executable} {reducer_alias} reducer"
+
+            streaming_args = [
+                "hadoop", "jar",
+                "/opt/hadoop-3.4.3/share/hadoop/tools/lib/hadoop-streaming-3.4.3.jar",
+                "-D", f"mapreduce.job.reduces={mapreduce_reducers}",
+            ]
+
+            # Teaching configuration:
+            # Allow the Combiner to participate with a single spill.
+            if streaming_combiner_relative:
+                streaming_args.extend([
+                    "-D",
+                    "mapreduce.map.combine.minspills=1",
+                ])
+
+            if streaming_combiner_relative:
+                combiner_source = "/workspace/" + streaming_combiner_relative
+                combiner_ext = Path(streaming_combiner_relative).suffix.lower()
+                combiner_alias = "combiner" + combiner_ext
+                copy_commands.append(
+                    f"cp {shlex.quote(combiner_source)} {shlex.quote(stage_dir + '/' + combiner_alias)}"
+                )
+                distributed_files.append(combiner_alias)
+                combiner_executable = "python3" if combiner_ext == ".py" else "bash"
+                combiner_command = f"{combiner_executable} {combiner_alias} combiner"
+            else:
+                combiner_command = None
+
+            streaming_args.extend([
+                "-files", ",".join(distributed_files),
+                "-mapper", mapper_command,
+            ])
+            if combiner_command:
+                streaming_args.extend(["-combiner", combiner_command])
+            streaming_args.extend([
+                "-reducer", reducer_command,
+                "-input", hdfs_input_path,
+                "-output", hdfs_output_path,
+            ])
+
+            rendered_streaming_args = " ".join(
+                shlex.quote(str(argument)) for argument in streaming_args
+            )
+
+            shell = (
+                "set -eu; "
+                + hadoop_environment
+                + f"if ! hdfs dfs -test -e {shlex.quote(hdfs_input_path)}; then "
+                + f"echo {shlex.quote('HDFS input path not found: ' + hdfs_input_path)} >&2; exit 2; fi; "
+                + f"if hdfs dfs -test -e {shlex.quote(hdfs_output_path)}; then "
+                + f"echo {shlex.quote('HDFS output already exists: ' + hdfs_output_path)} >&2; "
+                + "echo 'Choose a new HDFS output path.' >&2; exit 2; fi; "
+                + "; ".join(copy_commands)
+                + f"; cd {shlex.quote(stage_dir)}; "
+                + "echo 'Submitting Hadoop Streaming job to YARN...'; "
+                + "/usr/bin/timeout 300s "
+                + rendered_streaming_args
+            )
+            return ["/bin/sh", "-c", shell]
+
         if extension == ".py":
 
-            command = [
-                "/bin/sh",
-                "-c",
-                (
-                    "cd /workspace && "
-                    "exec python3 "
-                    f"{quoted_file}"
-                ),
-            ]
+            if execution_mode == "streaming":
+                command = build_streaming_command()
+
+            elif execution_mode == "mrjob":
+                quoted_input_path = shlex.quote(hdfs_input_path)
+                quoted_output_path = shlex.quote(hdfs_output_path)
+                hdfs_input_uri = shlex.quote("hdfs://localhost:9000" + hdfs_input_path)
+                streaming_jar = shlex.quote(
+                    "/opt/hadoop-3.4.3/share/hadoop/tools/lib/hadoop-streaming-3.4.3.jar"
+                )
+
+                shell = (
+                    "set -eu; "
+                    + hadoop_environment
+                    + "cd /workspace; "
+                    + "if [ -x /opt/mrjob-venv/bin/python ]; then "
+                    + "MRJOB_PYTHON=/opt/mrjob-venv/bin/python; "
+                    + "elif [ -x /tmp/mrjob-venv/bin/python ]; then "
+                    + "MRJOB_PYTHON=/tmp/mrjob-venv/bin/python; "
+                    + "else echo 'MRJob is not installed in this lab image.' >&2; exit 127; fi; "
+                    + f"if ! hdfs dfs -test -e {quoted_input_path}; then "
+                    + f"echo {shlex.quote('HDFS input path not found: ' + hdfs_input_path)} >&2; exit 2; fi; "
+                    + f"if hdfs dfs -test -e {quoted_output_path}; then "
+                    + f"echo {shlex.quote('HDFS output already exists: ' + hdfs_output_path)} >&2; "
+                    + "echo 'Choose a new HDFS output path.' >&2; exit 2; fi; "
+                    + "echo 'Submitting MRJob workflow to Hadoop YARN...'; "
+                    + '/usr/bin/timeout 300s "$MRJOB_PYTHON" '
+                    + f"{quoted_file} "
+                    + "--runner=hadoop "
+                    + '--python-bin "$MRJOB_PYTHON" '
+                    + '--task-python-bin "$MRJOB_PYTHON" '
+                    + f"--hadoop-streaming-jar {streaming_jar} "
+                    + f"--output-dir {quoted_output_path} "
+                    + f"{hdfs_input_uri}"
+                )
+                command = ["/bin/sh", "-c", shell]
+
+            else:
+                command = [
+                    "/bin/sh",
+                    "-c",
+                    (
+                        "cd /workspace && "
+                        "exec python3 "
+                        f"{quoted_file}"
+                    ),
+                ]
 
         elif extension == ".java":
 
@@ -650,35 +975,114 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
 
             if not class_name.isidentifier():
                 raise ValueError(
-                    "Java filename must contain a valid "
-                    "Java class name."
+                    "Java filename must contain a valid Java class name."
                 )
 
-            java_output_dir = (
-                "/tmp/"
-                + f"vlab_java_{uuid.uuid4().hex}"
-            )
+            # -------------------------------------------------
+            # HADOOP MAPREDUCE EXECUTION
+            # -------------------------------------------------
 
-            command = [
-                "/bin/sh",
-                "-c",
-                (
-                    "mkdir -p "
-                    f"{shlex.quote(java_output_dir)} && "
+            if execution_mode == "mapreduce":
 
-                    "javac "
-                    "-d "
-                    f"{shlex.quote(java_output_dir)} "
-                    f"{quoted_file} && "
+                container_parent = container_file.rsplit("/", 1)[0]
 
-                    "exec /usr/bin/timeout "
-                    "10 "
-                    "java "
-                    "-cp "
-                    f"{shlex.quote(java_output_dir)} "
-                    f"{shlex.quote(class_name)}"
-                ),
-            ]
+                build_root = (
+                    container_parent
+                    + "/mapreduce_builds/"
+                    + f"{class_name}_{uuid.uuid4().hex[:8]}"
+                )
+
+                classes_dir = build_root + "/classes"
+                jar_path = build_root + "/" + class_name + ".jar"
+
+                quoted_classes_dir = shlex.quote(classes_dir)
+                quoted_jar_path = shlex.quote(jar_path)
+
+                quoted_input_path = shlex.quote(hdfs_input_path)
+                quoted_output_path = shlex.quote(hdfs_output_path)
+
+                command = [
+                    "/bin/sh",
+                    "-c",
+                    (
+                        "set -eu; "
+                        + hadoop_environment
+                        + (
+                            # Create build directory.
+                            f"mkdir -p {quoted_classes_dir}; "
+
+                            # Verify HDFS input exists.
+                            f"if ! hdfs dfs -test -e {quoted_input_path}; then "
+                            f"echo {shlex.quote('HDFS input path not found: ' + hdfs_input_path)} >&2; "
+                            "exit 2; "
+                            "fi; "
+
+                            # Do not overwrite previous HDFS output.
+                            f"if hdfs dfs -test -e {quoted_output_path}; then "
+                            f"echo {shlex.quote('HDFS output already exists: ' + hdfs_output_path)} >&2; "
+                            "echo 'Choose a new HDFS output path.' >&2; "
+                            "exit 2; "
+                            "fi; "
+
+                            # Compile with Hadoop libraries.
+                            "echo 'Compiling Hadoop MapReduce Java program...'; "
+
+                            "javac "
+                            '-classpath "$(hadoop classpath)" '
+                            f"-d {quoted_classes_dir} "
+                            f"{quoted_file} && "
+
+                            # Package the compiled classes.
+                            "echo 'Creating Hadoop JAR...'; "
+
+                            f"jar -cf {quoted_jar_path} "
+                            f"-C {quoted_classes_dir} . && "
+
+                            f"echo {shlex.quote('Created JAR: ' + jar_path)} && "
+
+                            # Execute the MapReduce job.
+                            "echo 'Starting Hadoop MapReduce job...'; "
+
+                            "exec /usr/bin/timeout 300s "
+                            f"hadoop jar {quoted_jar_path} "
+                            f"{shlex.quote(class_name)} "
+                            f"{quoted_input_path} "
+                            f"{quoted_output_path}"
+                        )
+                    ),
+                ]
+
+            # -------------------------------------------------
+            # NORMAL JAVA EXECUTION
+            # -------------------------------------------------
+
+            else:
+
+                java_output_dir = (
+                    "/tmp/"
+                    + f"vlab_java_{uuid.uuid4().hex}"
+                )
+
+                command = [
+                    "/bin/sh",
+                    "-c",
+                    (
+                        "mkdir -p "
+                        f"{shlex.quote(java_output_dir)} && "
+
+                        "javac "
+                        "-d "
+                        f"{shlex.quote(java_output_dir)} "
+                        f"{quoted_file} && "
+
+                        "exec /usr/bin/timeout "
+                        "10 "
+                        "java "
+                        "-cp "
+                        f"{shlex.quote(java_output_dir)} "
+                        f"{shlex.quote(class_name)}"
+                    ),
+                ]
 
         
         
@@ -757,15 +1161,18 @@ class VirtualLabCodeRunnerConsumer(WebsocketConsumer):
 
         elif extension == ".sh":
 
-            command = [
-                "/bin/sh",
-                "-c",
-                (
-                    "cd /workspace && "
-                    "exec /bin/bash "
-                    f"{quoted_file}"
-                ),
-            ]
+            if execution_mode == "streaming":
+                command = build_streaming_command()
+            else:
+                command = [
+                    "/bin/sh",
+                    "-c",
+                    (
+                        "cd /workspace && "
+                        "exec /bin/bash "
+                        f"{quoted_file}"
+                    ),
+                ]
 
         else:
             raise ValueError(

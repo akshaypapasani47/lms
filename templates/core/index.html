@@ -188,7 +188,7 @@
             <!-- VIRTUAL LAB -->
 
             <a
-                href="/virtual-lab2/"
+                href="{% url 'virtuallab:lab_catalog' %}"
                 class="lms-command-card command-purple"
             >
 
@@ -224,7 +224,11 @@
             <!-- ASSESSMENTS -->
 
             <a
-                href="/en/quiz/"
+                {% if request.user.is_student %}
+                    href="{% url 'student_assessment_list' %}"
+                {% else %}
+                    href="{% url 'assessment_list' %}"
+                {% endif %}
                 class="lms-command-card command-green"
             >
 
@@ -348,7 +352,8 @@
                 <div class="lms-snapshot-top">
 
                     <span>
-                        COMPUTE ACCESS
+                        AVAILABLE VIRTUAL LABS
+                        <!-- COMPUTE ACCESS -->
                     </span>
 
                     <i class="fas fa-server"></i>
@@ -357,7 +362,7 @@
 
 
                 <div class="lms-snapshot-value snapshot-word">
-                    LABS
+                    10
                 </div>
 
 

@@ -14695,3 +14695,774 @@ html[data-theme="light"] body .platform-core-section .module-tags span {
 
 
 
+
+
+
+
+/* =========================================================
+   MULTILINGUAL PIPELINE — SLIGHTLY LARGER
+========================================================= */
+
+html body section.multilingual-section .language-pipeline {
+    gap: 20px !important;
+}
+
+html body section.multilingual-section .language-process-step {
+    gap: 9px !important;
+}
+
+/* Step icons */
+html body section.multilingual-section .process-icon {
+    width: 58px !important;
+    height: 58px !important;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    border-radius: 14px !important;
+}
+
+/* Step numbers */
+html body section.multilingual-section .process-number {
+    top: -21px !important;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+}
+
+/* CONTENT, TRANSLATE, SUBTITLES, VOICE, LEARN */
+html body section.multilingual-section .language-process-step strong {
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0.8px !important;
+}
+
+/* Source Material, Language Conversion, etc. */
+html body section.multilingual-section .language-process-step small {
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 450 !important;
+    line-height: 1.7 !important;
+}
+
+/* Align the connecting line with the taller icons */
+html body section.multilingual-section .language-pipeline-line {
+    top: 29px !important;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    html body section.multilingual-section .language-pipeline {
+        gap: 24px 14px !important;
+    }
+
+    html body section.multilingual-section .process-icon {
+        width: 54px !important;
+        height: 54px !important;
+    }
+
+    html body section.multilingual-section .language-process-step strong {
+        font-size: 11px !important;
+    }
+
+    html body section.multilingual-section .language-process-step small {
+        font-size: 10.5px !important;
+    }
+}
+
+
+
+
+
+/* Make multilingual pipeline captions larger and clearer */
+html body section.multilingual-section .language-process-step small {
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.8 !important;
+    color: var(--multi-muted) !important;
+    display: block;
+    max-width: 190px;
+    text-align: center;
+}
+
+/* Give each pipeline step enough room for its caption */
+html body section.multilingual-section .language-process-step {
+    gap: 10px !important;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    html body section.multilingual-section .language-process-step small {
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    html body section.multilingual-section .language-process-step small {
+        font-size: 11.5px !important;
+    }
+}
+
+
+
+
+
+
+
+/* =========================================================
+   PLATFORM STATEMENT — SYNCHRONIZED WITH GLOBAL THEME
+========================================================= */
+
+html body .platform-core-section .platform-statement {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 22px !important;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* Consistent statement typography */
+html body .platform-core-section .platform-statement p {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 18px !important;
+    margin: 0 !important;
+
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.8 !important;
+    letter-spacing: 1.4px !important;
+    text-align: center !important;
+}
+
+html body .platform-core-section .platform-statement strong {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: 800 !important;
+    line-height: inherit !important;
+    transition: color 0.3s ease;
+}
+
+/* ---------- DARK THEME ---------- */
+
+html:not([data-theme="light"]) body
+.platform-core-section .platform-statement strong:nth-child(1) {
+    color: #F4F9FF !important;
+}
+
+html:not([data-theme="light"]) body
+.platform-core-section .platform-statement strong:nth-child(2) {
+    color: #00D9FF !important;
+}
+
+html:not([data-theme="light"]) body
+.platform-core-section .platform-statement strong:nth-child(3) {
+    color: #83A4FF !important;
+}
+
+html:not([data-theme="light"]) body
+.platform-core-section .platform-statement strong:nth-child(4) {
+    color: #B39AFF !important;
+}
+
+/* Dark-theme decorative lines */
+html:not([data-theme="light"]) body
+.platform-core-section .statement-line {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 217, 255, 0.55)
+    ) !important;
+}
+
+html:not([data-theme="light"]) body
+.platform-core-section .statement-line:last-child {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 217, 255, 0.55),
+        transparent
+    ) !important;
+}
+
+/* ---------- LIGHT THEME ---------- */
+
+html[data-theme="light"] body
+.platform-core-section .platform-statement strong:nth-child(1) {
+    color: #19344C !important;
+}
+
+html[data-theme="light"] body
+.platform-core-section .platform-statement strong:nth-child(2) {
+    color: #087FA3 !important;
+}
+
+html[data-theme="light"] body
+.platform-core-section .platform-statement strong:nth-child(3) {
+    color: #1268D8 !important;
+}
+
+html[data-theme="light"] body
+.platform-core-section .platform-statement strong:nth-child(4) {
+    color: #6542D8 !important;
+}
+
+/* Light-theme decorative lines */
+html[data-theme="light"] body
+.platform-core-section .statement-line {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(8, 127, 163, 0.45)
+    ) !important;
+}
+
+html[data-theme="light"] body
+.platform-core-section .statement-line:last-child {
+    background: linear-gradient(
+        90deg,
+        rgba(8, 127, 163, 0.45),
+        transparent
+    ) !important;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 650px) {
+    html body .platform-core-section .platform-statement {
+        gap: 10px !important;
+    }
+
+    html body .platform-core-section .platform-statement p {
+        gap: 12px !important;
+        font-size: 10px !important;
+        letter-spacing: 0.8px !important;
+    }
+}
+
+
+
+
+
+
+
+/* =====================================================
+   GLOBAL MAIN HEADING SIZE — LANDING PAGE
+   Changes ONLY font-size
+   ===================================================== */
+
+html body .new-landing-page .hero-content h1,
+html body .new-landing-page .platform-heading h2,
+html body .new-landing-page .compute-heading h2,
+html body .new-landing-page .pipeline-heading h2,
+html body .new-landing-page .code-engine-heading h2,
+html body .new-landing-page .assessment-section-header h2,
+html body .new-landing-page .multilingual-header h2,
+html body .new-landing-page .final-cta-container h2 {
+    font-size: clamp(2.4rem, 4.2vw, 3.75rem) !important;
+}
+
+/* Tablet and mobile: keep every main heading consistent */
+@media (max-width: 768px) {
+    html body .new-landing-page .hero-content h1,
+    html body .new-landing-page .platform-heading h2,
+    html body .new-landing-page .compute-heading h2,
+    html body .new-landing-page .pipeline-heading h2,
+    html body .new-landing-page .code-engine-heading h2,
+    html body .new-landing-page .assessment-section-header h2,
+    html body .new-landing-page .multilingual-header h2,
+    html body .new-landing-page .final-cta-container h2 {
+        font-size: clamp(2rem, 5.5vw, 2.5rem) !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   GLOBAL LANDING PAGE RESPONSIVENESS
+   Desktop | Laptop | Tablet | Mobile
+   Preserve existing theme, colors, gradients and animations
+   ============================================================ */
+
+/* ---------- Global overflow and sizing ---------- */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.new-landing-page,
+.new-landing-page *,
+.hpc-footer,
+.hpc-footer * {
+    box-sizing: border-box;
+}
+
+.new-landing-page,
+.new-landing-page section,
+.hpc-footer {
+    max-width: 100%;
+}
+
+.new-landing-page img,
+.new-landing-page video,
+.new-landing-page iframe,
+.hpc-footer img {
+    max-width: 100%;
+}
+
+.new-landing-page pre,
+.new-landing-page .code-editor-body,
+.new-landing-page .terminal-body {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.new-landing-page p,
+.hpc-footer p {
+    overflow-wrap: break-word;
+}
+
+/* Keep grid and flex children from forcing horizontal overflow */
+
+.new-landing-page .compute-interface,
+.new-landing-page .pipeline-system,
+.new-landing-page .code-engine-workspace,
+.new-landing-page .multilingual-workspace,
+.new-landing-page .platform-system,
+.new-landing-page .hpc-visual,
+.new-landing-page .hero-content,
+.new-landing-page .compute-terminal,
+.new-landing-page .compute-monitor,
+.new-landing-page .execution-info-item,
+.hpc-footer .hpc-footer-top > * {
+    min-width: 0;
+}
+
+
+/* ============================================================
+   LAPTOPS AND SMALL DESKTOPS
+   ============================================================ */
+
+@media (max-width: 1100px) {
+
+    .virtual-compute-section,
+    .learning-pipeline-section,
+    .code-engine-section,
+    .assessment-intelligence-section,
+    .multilingual-section,
+    .final-cta-section {
+        padding-left: 5% !important;
+        padding-right: 5% !important;
+    }
+
+    /* Compute interface */
+    .compute-interface {
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100%;
+    }
+
+    .compute-terminal,
+    .compute-monitor {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Learning pipeline */
+    .pipeline-system {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .pipeline-node {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Code execution workspace */
+    .code-engine-workspace {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Multilingual workspace */
+    .multilingual-workspace {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .language-panel,
+    .language-engine {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Assessment panels */
+    .assessment-question-panel,
+    .assessment-submission-panel,
+    .assessment-evaluation-panel,
+    .assessment-test-engine,
+    .assessment-result-panel {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Footer */
+    html body footer.hpc-footer .hpc-footer-container {
+        width: 94% !important;
+        max-width: 1700px;
+    }
+}
+
+
+/* ============================================================
+   TABLETS AND SMALLER LAPTOPS
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    /* Make section spacing more balanced */
+    .platform-core-section,
+    .virtual-compute-section,
+    .learning-pipeline-section,
+    .code-engine-section,
+    .assessment-intelligence-section,
+    .multilingual-section,
+    .final-cta-section {
+        min-height: auto !important;
+    }
+
+    /* Pipeline cards */
+    .pipeline-system {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* Code editor and output stack vertically */
+    .code-engine-workspace {
+        grid-template-columns: minmax(0, 1fr) !important;
+        min-height: auto !important;
+    }
+
+    .code-editor,
+    .execution-center,
+    .execution-output,
+    .output-panel {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Put multilingual content in a vertical layout */
+    .multilingual-workspace {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 24px !important;
+    }
+
+    .language-engine {
+        width: 100%;
+    }
+
+    /* Keep elements inside their containers */
+    .platform-capabilities,
+    .hero-tech-list,
+    .final-cta-tech,
+    .multilingual-capabilities,
+    .pipeline-footer-content {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    /* Footer layout */
+    html body footer.hpc-footer .hpc-footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 28px 24px !important;
+    }
+
+    html body footer.hpc-footer .hpc-footer-bottom {
+        flex-wrap: wrap;
+        gap: 16px 24px;
+    }
+}
+
+
+/* ============================================================
+   MOBILE PHONES
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    /* Consistent section spacing */
+    .platform-core-section,
+    .virtual-compute-section,
+    .learning-pipeline-section,
+    .code-engine-section,
+    .assessment-intelligence-section,
+    .multilingual-section,
+    .final-cta-section {
+        padding: 72px 18px 58px !important;
+    }
+
+    /* Hero */
+    .hpc-hero {
+        min-height: auto;
+        padding: 70px 18px 55px !important;
+    }
+
+    .hero-content {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .hero-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-btn {
+        max-width: 100%;
+    }
+
+    .hpc-visual {
+        max-width: 100%;
+    }
+
+    /* Platform cards */
+    .platform-system {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .platform-module {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .platform-capabilities {
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .platform-statement {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .platform-statement p {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    /* Compute cards */
+    .compute-interface,
+    .compute-capabilities {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .compute-capabilities {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .compute-capability {
+        min-width: 0;
+        border-right: none !important;
+    }
+
+    .compute-launch-button {
+        max-width: calc(100% - 36px);
+    }
+
+    /* Pipeline cards */
+    .pipeline-system {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 15px !important;
+    }
+
+    .pipeline-node {
+        width: 100%;
+    }
+
+    /* Code execution */
+    .code-engine-workspace {
+        grid-template-columns: minmax(0, 1fr) !important;
+        border-radius: 14px;
+    }
+
+    .code-editor,
+    .execution-center,
+    .execution-output {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .output-header,
+    .output-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Assessment */
+    .assessment-question-types {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .assessment-evaluation-panel,
+    .assessment-result-panel {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .assessment-capabilities {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* Multilingual content */
+    .multilingual-workspace {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .language-pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .language-process-step {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .language-process-step small {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .multilingual-footer,
+    .final-cta-bottom,
+    .compute-system-label,
+    .code-engine-system-label {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    /* CTA buttons */
+    .final-cta-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .final-cta-primary,
+    .final-cta-secondary {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+    }
+
+    /* Footer */
+    html body footer.hpc-footer .hpc-footer-container {
+        width: 100% !important;
+        padding: 28px 18px 18px !important;
+    }
+
+    html body footer.hpc-footer .hpc-footer-top {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 25px !important;
+    }
+
+    html body footer.hpc-footer .hpc-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    html body footer.hpc-footer .hpc-footer-techline {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    html body footer.hpc-footer .hpc-footer-signature {
+        flex-wrap: wrap;
+        margin-left: 0 !important;
+    }
+}
+
+
+/* ============================================================
+   EXTRA-SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+    .platform-core-section,
+    .virtual-compute-section,
+    .learning-pipeline-section,
+    .code-engine-section,
+    .assessment-intelligence-section,
+    .multilingual-section,
+    .final-cta-section {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .hpc-hero {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .assessment-question-types,
+    .assessment-capabilities {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .language-pipeline,
+    .result-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .hero-tech-list,
+    .final-cta-tech {
+        justify-content: center;
+        gap: 10px 14px;
+    }
+
+    .platform-statement p {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hpc-footer-container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}

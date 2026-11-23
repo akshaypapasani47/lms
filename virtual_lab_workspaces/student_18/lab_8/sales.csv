@@ -1,0 +1,7 @@
+order_id,product,category,quantity,unit_price,region
+101,Laptop,Electronics,2,55000,South
+102,Mouse,Accessories,5,500,South
+103,Keyboard,Accessories,3,1200,West
+104,Monitor,Electronics,2,12000,North
+105,Mouse,Accessories,10,500,East
+106,Laptop,Electronics,1,55000,West

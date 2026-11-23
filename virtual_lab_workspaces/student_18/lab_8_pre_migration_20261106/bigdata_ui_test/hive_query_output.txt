@@ -1,0 +1,233 @@
+Picked up JAVA_TOOL_OPTIONS: -Dorg.jline.terminal.providers=exec
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/apache-hive-4.2.1-bin/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-3.4.3/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Picked up JAVA_TOOL_OPTIONS: -Dorg.jline.terminal.providers=exec
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/apache-hive-4.2.1-bin/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop-3.4.3/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Connecting to jdbc:hive2://localhost:10000/default
+Connected to: Apache Hive (version 4.2.1)
+Driver: Hive JDBC (version 4.2.1)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+CREATE DATABASE IF NOT EXISTS lms_ui_test;
+
+
+
+DROP TABLE IF EXISTS lms_ui_test.sales_test;
+
+0: jdbc:hive2://localhost:10000/default> CREATE DATABASE IF NOT EXISTS lms_ui_test;
+INFO  : Compiling command(queryId=root_20261030045314_8eec28d1-4a20-40d5-a2f1-e6b23d7bd4d0): CREATE DATABASE IF NOT EXISTS lms_ui_test
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261030045314_8eec28d1-4a20-40d5-a2f1-e6b23d7bd4d0); Time taken: 0.011 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261030045314_8eec28d1-4a20-40d5-a2f1-e6b23d7bd4d0): CREATE DATABASE IF NOT EXISTS lms_ui_test
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261030045314_8eec28d1-4a20-40d5-a2f1-e6b23d7bd4d0); Time taken: 0.039 seconds
+No rows affected (0.082 seconds)
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> DROP TABLE IF EXISTS lms_ui_test.sales_test;
+INFO  : Compiling command(queryId=root_20261030045314_ee70ca92-eeff-41cb-a75a-f78b892e7a1e): DROP TABLE IF EXISTS lms_ui_test.sales_test
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261030045314_ee70ca92-eeff-41cb-a75a-f78b892e7a1e); Time taken: 0.022 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261030045314_ee70ca92-eeff-41cb-a75a-f78b892e7a1e): DROP TABLE IF EXISTS lms_ui_test.sales_test
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261030045314_ee70ca92-eeff-41cb-a75a-f78b892e7a1e); Time taken: 0.011 seconds
+No rows affected (0.044 seconds)
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> CREATE TABLE lms_ui_test.sales_test (
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     product STRING,
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     region STRING,
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     quantity INT,
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     unit_price DOUBLE
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> )
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> STORED AS ORC;
+INFO  : Compiling command(queryId=root_20261030045314_d10c6145-2308-44d2-921e-316d4e95104c): CREATE TABLE lms_ui_test.sales_test (
+product STRING,
+region STRING,
+quantity INT,
+unit_price DOUBLE
+)
+STORED AS ORC
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261030045314_d10c6145-2308-44d2-921e-316d4e95104c); Time taken: 0.037 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261030045314_d10c6145-2308-44d2-921e-316d4e95104c): CREATE TABLE lms_ui_test.sales_test (
+product STRING,
+region STRING,
+quantity INT,
+unit_price DOUBLE
+)
+STORED AS ORC
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261030045314_d10c6145-2308-44d2-921e-316d4e95104c); Time taken: 0.601 seconds
+No rows affected (0.654 seconds)
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> INSERT INTO lms_ui_test.sales_test VALUES
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> ('Laptop', 'South', 2, 55000.0),
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> ('Mouse', 'West', 5, 500.0),
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> ('Keyboard', 'South', 3, 1500.0),
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> ('Monitor', 'West', 2, 12000.0);
+INFO  : Compiling command(queryId=root_20261030045315_d6b06948-3ca2-4996-b1c9-3de573bf470a): INSERT INTO lms_ui_test.sales_test VALUES
+('Laptop', 'South', 2, 55000.0),
+('Mouse', 'West', 5, 500.0),
+('Keyboard', 'South', 3, 1500.0),
+('Monitor', 'West', 2, 12000.0)
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:_col0, type:string, comment:null), FieldSchema(name:_col1, type:string, comment:null), FieldSchema(name:_col2, type:int, comment:null), FieldSchema(name:_col3, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261030045315_d6b06948-3ca2-4996-b1c9-3de573bf470a); Time taken: 1.449 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261030045315_d6b06948-3ca2-4996-b1c9-3de573bf470a): INSERT INTO lms_ui_test.sales_test VALUES
+('Laptop', 'South', 2, 55000.0),
+('Mouse', 'West', 5, 500.0),
+('Keyboard', 'South', 3, 1500.0),
+('Monitor', 'West', 2, 12000.0)
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261030045315_d6b06948-3ca2-4996-b1c9-3de573bf470a
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local155197174_0001
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-10-30 04:53:18,358 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-10-30 04:53:19,380 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 5.45 sec
+INFO  : MapReduce Total cumulative CPU time: 5 seconds 450 msec
+INFO  : Ended Job = job_local155197174_0001
+INFO  : Starting task [Stage-7:CONDITIONAL] in serial mode
+INFO  : Stage-4 is selected by condition resolver.
+INFO  : Stage-3 is filtered out by condition resolver.
+INFO  : Stage-5 is filtered out by condition resolver.
+INFO  : Starting task [Stage-4:MOVE] in serial mode
+INFO  : Moving data to directory hdfs://localhost:9000/user/hive/warehouse/lms_ui_test.db/sales_test/.hive-staging_hive_2026-10-30_04-53-15_163_4137712658228365655-3/-ext-10000 from hdfs://localhost:9000/user/hive/warehouse/lms_ui_test.db/sales_test/.hive-staging_hive_2026-10-30_04-53-15_163_4137712658228365655-3/-ext-10002
+INFO  : Time taken to move files:	 21 ms
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Loading data to table lms_ui_test.sales_test from hdfs://localhost:9000/user/hive/warehouse/lms_ui_test.db/sales_test/.hive-staging_hive_2026-10-30_04-53-15_163_4137712658228365655-3/-ext-10000
+INFO  : Time taken to move files:	 21 ms
+INFO  : Starting task [Stage-2:STATS] in serial mode
+INFO  : Executing stats task
+INFO  : Table lms_ui_test.sales_test stats: [numFiles=1, numRows=4, totalSize=637, rawDataSize=760, numFilesErasureCoded=0]
+INFO  : StatsTask took 378
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 5.45 sec   HDFS Read: 0 HDFS Write: 1758 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 5 seconds 450 msec
+INFO  : Completed executing command(queryId=root_20261030045315_d6b06948-3ca2-4996-b1c9-3de573bf470a); Time taken: 3.602 seconds
+4 rows affected (5.071 seconds)
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> 
+0: jdbc:hive2://localhost:10000/default> SELECT
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     region,
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     SUM(quantity) AS total_quantity,
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .>     SUM(quantity * unit_price) AS total_revenue
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> FROM lms_ui_test.sales_test
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> GROUP BY region
+. . . . . . . . . . . . . . . . . . . .> 
+. . . . . . . . . . . . . . . . . . . .> ORDER BY region;
+INFO  : Compiling command(queryId=root_20261030045320_3e9f003a-960a-4ce6-b89b-e7e10c896185): SELECT
+region,
+SUM(quantity) AS total_quantity,
+SUM(quantity * unit_price) AS total_revenue
+FROM lms_ui_test.sales_test
+GROUP BY region
+ORDER BY region
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:region, type:string, comment:null), FieldSchema(name:total_quantity, type:bigint, comment:null), FieldSchema(name:total_revenue, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261030045320_3e9f003a-960a-4ce6-b89b-e7e10c896185); Time taken: 0.313 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261030045320_3e9f003a-960a-4ce6-b89b-e7e10c896185): SELECT
+region,
+SUM(quantity) AS total_quantity,
+SUM(quantity * unit_price) AS total_revenue
+FROM lms_ui_test.sales_test
+GROUP BY region
+ORDER BY region
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261030045320_3e9f003a-960a-4ce6-b89b-e7e10c896185
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local1167146119_0002
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-10-30 04:53:22,074 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 0.9 sec
+INFO  : MapReduce Total cumulative CPU time: 900 msec
+INFO  : Ended Job = job_local1167146119_0002
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local1929854055_0003
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-10-30 04:53:23,524 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.67 sec
+INFO  : MapReduce Total cumulative CPU time: 670 msec
+INFO  : Ended Job = job_local1929854055_0003
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 0.9 sec   HDFS Read: 2474 HDFS Write: 2084 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2:  Cumulative CPU: 0.67 sec   HDFS Read: 2474 HDFS Write: 2227 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 1 seconds 570 msec
+INFO  : Completed executing command(queryId=root_20261030045320_3e9f003a-960a-4ce6-b89b-e7e10c896185); Time taken: 3.03 seconds
++---------+-----------------+----------------+
+| region  | total_quantity  | total_revenue  |
++---------+-----------------+----------------+
+| South   | 5               | 114500.0       |
+| West    | 7               | 26500.0        |
++---------+-----------------+----------------+
+2 rows selected (3.412 seconds)
+0: jdbc:hive2://localhost:10000/default> 
+Closing: 0: jdbc:hive2://localhost:10000/default

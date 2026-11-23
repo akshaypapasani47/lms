@@ -1,0 +1,27 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/10/30 06:44:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+========== HIVE DATA READ BY SPARK ==========
++------+--------------+-------------+
+|region|total_quantity|total_revenue|
++------+--------------+-------------+
+| South|             5|     114500.0|
+|  West|             7|      26500.0|
++------+--------------+-------------+
+
+
+========== PROCESSED SPARK DATA ==========
++------+--------------+-------------+------------------------+
+|region|total_quantity|total_revenue|average_revenue_per_unit|
++------+--------------+-------------+------------------------+
+| South|             5|     114500.0|                 22900.0|
+|  West|             7|      26500.0|                 3785.71|
++------+--------------+-------------+------------------------+
+
+
+Spark processing completed successfully.
+HDFS output: hdfs://localhost:9000/user/test/lms_spark_hive_report
+Total records: 2

@@ -1701,6 +1701,59 @@ html[data-theme="light"]
     }
 }
 
+
+/* =====================================================
+   CODE EDITOR TOOLBAR — RESPONSIVE EXECUTION CONTROLS
+   ===================================================== */
+
+.vl-fm-code-toolbar {
+    flex-wrap: wrap;
+}
+
+.vl-fm-code-file {
+    flex: 1 1 100%;
+    width: 100%;
+}
+
+.vl-fm-code-actions {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: flex-start;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.vl-fm-code-actions > label {
+    max-width: 100%;
+}
+
+.vl-fm-code-actions .vl-fm-code-btn {
+    width: auto;
+    max-width: 100%;
+}
+
+#vl-fm-mapreduce-controls {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+
+#vl-fm-mapreduce-controls input {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#vl-fm-editor-run {
+    display: inline-flex;
+    visibility: visible;
+    flex: 0 0 auto;
+}
 </style>
 {% endblock extra_css %}
 
@@ -5367,10 +5420,104 @@ document.addEventListener("DOMContentLoaded", function () {
                                 aria-label="Execution mode"
                             >
                                 <option value="normal" selected>Normal</option>
-                                <option value="mpi">MPI</option>
-                                <option value="openmp">OpenMP</option>
+
+                                {% if lab.lab_type == "HPC" %}
+                                <option value="mpi" data-extensions=".c">MPI</option>
+                                <option value="openmp" data-extensions=".c">OpenMP</option>
+                                {% endif %}
+
+                                {% if lab.lab_type == "BIG_DATA" %}
+                                <option value="mapreduce" data-extensions=".java">Hadoop MapReduce (Java API)</option>
+                                <option value="streaming" data-extensions=".py,.sh">Hadoop Streaming (Python / Shell)</option>
+                                <option value="mrjob" data-extensions=".py">MRJob (Python)</option>
+                                {% endif %}
                             </select>
                         </label>
+
+                        <!-- Hadoop MapReduce Controls -->
+                        <div
+                            id="vl-fm-mapreduce-controls"
+                            style="
+                                display:none;
+                                align-items:center;
+                                gap:8px;
+                                flex-wrap:wrap;
+                            "
+                        >
+                            <label style="display:inline-flex; align-items:center; gap:5px;">
+                                <span style="font-size:12px; white-space:nowrap;">
+                                    HDFS Input
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="vl-fm-hdfs-input-path"
+                                    class="vl-fm-code-btn"
+                                    placeholder="/user/test/input"
+                                    title="HDFS input directory"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    style="width:190px;"
+                                >
+                            </label>
+
+                            <label style="display:inline-flex; align-items:center; gap:5px;">
+                                <span style="font-size:12px; white-space:nowrap;">
+                                    HDFS Output
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="vl-fm-hdfs-output-path"
+                                    class="vl-fm-code-btn"
+                                    placeholder="/user/test/output"
+                                    title="New HDFS output directory"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    style="width:210px;"
+                                >
+                            </label>
+                        </div>
+
+                        <!-- Hadoop Streaming script paths and reducer settings -->
+                        <div
+                            id="vl-fm-streaming-controls"
+                            style="display:none; align-items:center; gap:8px; flex-wrap:wrap;"
+                        >
+                            <label style="display:inline-flex; align-items:center; gap:5px;">
+                                <span style="font-size:12px; white-space:nowrap;">Mapper</span>
+                                <input type="text" id="vl-fm-streaming-mapper-path"
+                                    class="vl-fm-code-btn" placeholder="path/to/mapper.py"
+                                    title="Workspace-relative Mapper script path" autocomplete="off"
+                                    spellcheck="false" style="width:170px;">
+                            </label>
+
+                            <label style="display:inline-flex; align-items:center; gap:5px;">
+                                <span style="font-size:12px; white-space:nowrap;">Reducer</span>
+                                <input type="text" id="vl-fm-streaming-reducer-path"
+                                    class="vl-fm-code-btn" placeholder="path/to/reducer.py"
+                                    title="Workspace-relative Reducer script path" autocomplete="off"
+                                    spellcheck="false" style="width:170px;">
+                            </label>
+
+                            <label style="display:inline-flex; align-items:center; gap:5px;">
+                                <span style="font-size:12px; white-space:nowrap;">Combiner (optional)</span>
+                                <input type="text" id="vl-fm-streaming-combiner-path"
+                                    class="vl-fm-code-btn" placeholder="path/to/combiner.py"
+                                    title="Optional workspace-relative Combiner script path" autocomplete="off"
+                                    spellcheck="false" style="width:175px;">
+                            </label>
+
+                            <label style="display:inline-flex; align-items:center; gap:5px;">
+                                <span style="font-size:12px; white-space:nowrap;">Reducers</span>
+                                <select id="vl-fm-mapreduce-reducers" class="vl-fm-code-btn"
+                                    aria-label="Number of Hadoop Streaming reducers">
+                                    <option value="1" selected>1</option>
+                                    <option value="2">2</option>
+                                    <option value="4">4</option>
+                                </select>
+                            </label>
+                        </div>
 
                         <label
                             id="vl-fm-mpi-controls"
@@ -5482,24 +5629,66 @@ document.addEventListener("DOMContentLoaded", function () {
         const openmpThreadCount =
             document.getElementById("vl-fm-openmp-thread-count");
 
-        const isHpcLab =
-            "{{ lab.lab_type|escapejs }}" === "HPC";
+        const mapReduceControls =
+            document.getElementById("vl-fm-mapreduce-controls");
+
+        const hdfsInputPath =
+            document.getElementById("vl-fm-hdfs-input-path");
+
+        const hdfsOutputPath =
+            document.getElementById("vl-fm-hdfs-output-path");
+
+        const streamingControls =
+            document.getElementById("vl-fm-streaming-controls");
+        const streamingMapperPath =
+            document.getElementById("vl-fm-streaming-mapper-path");
+        const streamingReducerPath =
+            document.getElementById("vl-fm-streaming-reducer-path");
+        const streamingCombinerPath =
+            document.getElementById("vl-fm-streaming-combiner-path");
+        const mapReduceReducers =
+            document.getElementById("vl-fm-mapreduce-reducers");
+
+        const labType = "{{ lab.lab_type|escapejs }}";
+
+        const isHpcLab = labType === "HPC";
+        const isBigDataLab = labType === "BIG_DATA";
 
         function updateExecutionModeControls() {
-            if (!isHpcLab) {
-                if (executionModeControl) {
-                    executionModeControl.style.display = "none";
-                }
 
-                if (mpiControls) {
-                    mpiControls.style.display = "none";
-                }
+            const supportsExecutionModes = isHpcLab || isBigDataLab;
+            const fileExtension = String(data.name || "")
+                .toLowerCase()
+                .split(".")
+                .pop();
 
-                if (openmpControls) {
-                    openmpControls.style.display = "none";
-                }
-
+            if (!supportsExecutionModes) {
+                if (executionModeControl) executionModeControl.style.display = "none";
+                if (mpiControls) mpiControls.style.display = "none";
+                if (openmpControls) openmpControls.style.display = "none";
+                if (mapReduceControls) mapReduceControls.style.display = "none";
+                if (streamingControls) streamingControls.style.display = "none";
                 return;
+            }
+
+            // Show only execution methods that support the selected file type.
+            if (executionModeSelect) {
+                Array.from(executionModeSelect.options).forEach(function(option) {
+                    const allowedExtensions = option.dataset.extensions;
+                    const supported = !allowedExtensions ||
+                        allowedExtensions.split(",").some(function(ext) {
+                            return ext.replace(/^\./, "") === fileExtension;
+                        });
+                    option.hidden = !supported;
+                    option.disabled = !supported;
+                });
+
+                const selectedOption = executionModeSelect.options[
+                    executionModeSelect.selectedIndex
+                ];
+                if (!selectedOption || selectedOption.disabled) {
+                    executionModeSelect.value = "normal";
+                }
             }
 
             if (executionModeControl) {
@@ -5510,14 +5699,50 @@ document.addEventListener("DOMContentLoaded", function () {
                 ? executionModeSelect.value
                 : "normal";
 
+            const isHadoopMode = isBigDataLab &&
+                ["mapreduce", "streaming", "mrjob"].includes(selectedMode);
+
             if (mpiControls) {
                 mpiControls.style.display =
-                    selectedMode === "mpi" ? "inline-flex" : "none";
+                    isHpcLab && selectedMode === "mpi" ? "inline-flex" : "none";
             }
 
             if (openmpControls) {
                 openmpControls.style.display =
-                    selectedMode === "openmp" ? "inline-flex" : "none";
+                    isHpcLab && selectedMode === "openmp" ? "inline-flex" : "none";
+            }
+
+            if (mapReduceControls) {
+                mapReduceControls.style.display = isHadoopMode ? "inline-flex" : "none";
+            }
+
+            if (streamingControls) {
+                streamingControls.style.display =
+                    isBigDataLab && selectedMode === "streaming" ? "inline-flex" : "none";
+            }
+        }
+
+        // Default Streaming paths are inferred from the opened file.
+        // mapper.py + reducer.py are supported, as is one shared script
+        // that branches on sys.argv[1] == mapper/reducer.
+        if (streamingMapperPath && streamingReducerPath) {
+            const selectedPath = String(data.path || "").replace(/\\/g, "/");
+            const slash = selectedPath.lastIndexOf("/");
+            const folder = slash >= 0 ? selectedPath.slice(0, slash + 1) : "";
+            const baseName = slash >= 0 ? selectedPath.slice(slash + 1) : selectedPath;
+            const lowerName = baseName.toLowerCase();
+
+            if (lowerName === "mapper.py" || lowerName === "mapper.sh") {
+                streamingMapperPath.value = selectedPath;
+                streamingReducerPath.value = folder +
+                    (lowerName === "mapper.py" ? "reducer.py" : "reducer.sh");
+            } else if (lowerName === "reducer.py" || lowerName === "reducer.sh") {
+                streamingMapperPath.value = folder +
+                    (lowerName === "reducer.py" ? "mapper.py" : "mapper.sh");
+                streamingReducerPath.value = selectedPath;
+            } else {
+                streamingMapperPath.value = selectedPath;
+                streamingReducerPath.value = selectedPath;
             }
         }
 
@@ -6051,7 +6276,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     openmp_threads: openmpThreadCount
                         ? Number(openmpThreadCount.value)
-                        : 4
+                        : 4,
+
+                    hdfs_input_path: hdfsInputPath
+                        ? hdfsInputPath.value.trim()
+                        : "",
+
+                    hdfs_output_path: hdfsOutputPath
+                        ? hdfsOutputPath.value.trim()
+                        : "",
+
+                    streaming_mapper_path: streamingMapperPath
+                        ? streamingMapperPath.value.trim()
+                        : "",
+
+                    streaming_reducer_path: streamingReducerPath
+                        ? streamingReducerPath.value.trim()
+                        : "",
+
+                    streaming_combiner_path: streamingCombinerPath
+                        ? streamingCombinerPath.value.trim()
+                        : "",
+
+                    mapreduce_reducers: mapReduceReducers
+                        ? Number(mapReduceReducers.value)
+                        : 1
                 }));
 
 

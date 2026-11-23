@@ -3801,3 +3801,402 @@ body:has(.hpc-hero) #main {
     max-width: none !important;
 
 }
+
+
+
+
+
+
+
+/* =========================================================
+   CENTER HPC E-LEARNING PLATFORM BRAND TEXT
+========================================================= */
+
+html body nav.hpc-header .hpc-header-inner {
+    position: relative !important;
+}
+
+/* Keep logos on the left */
+html body nav.hpc-header .hpc-header-left {
+    position: relative;
+    z-index: 3;
+}
+
+/* Keep action buttons on the right */
+html body nav.hpc-header .hpc-header-right {
+    position: relative;
+    z-index: 4;
+}
+
+/* Center the brand text across the navbar */
+html body nav.hpc-header .hpc-brand {
+    position: static !important;
+}
+
+html body nav.hpc-header .hpc-brand-text {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: max-content !important;
+    max-width: 38% !important;
+    margin: 0 !important;
+
+    text-align: center !important;
+    z-index: 2;
+}
+
+/* Main platform title */
+html body nav.hpc-header .hpc-brand-title {
+    text-align: center !important;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.3px !important;
+}
+
+/* Subtitle */
+html body nav.hpc-header .hpc-brand-subtitle {
+    text-align: center !important;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 650 !important;
+    line-height: 1.6 !important;
+    letter-spacing: 1px !important;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    html body nav.hpc-header .hpc-brand-text {
+        max-width: 35% !important;
+    }
+
+    html body nav.hpc-header .hpc-brand-title {
+        font-size: 15px !important;
+    }
+
+    html body nav.hpc-header .hpc-brand-subtitle {
+        display: none !important;
+    }
+}
+
+/* Mobile: place the title on a separate centered row */
+@media (max-width: 650px) {
+    html body nav.hpc-header .hpc-header-inner {
+        padding-bottom: 32px !important;
+    }
+
+    html body nav.hpc-header .hpc-brand-text {
+        top: auto !important;
+        bottom: 5px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: max-content !important;
+        max-width: 92% !important;
+    }
+
+    html body nav.hpc-header .hpc-brand-title {
+        font-size: 14px !important;
+        white-space: nowrap;
+    }
+}
+
+
+
+
+
+
+
+/* Center the title between the logo group and action buttons */
+
+html body nav.hpc-header .hpc-header-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+}
+
+html body nav.hpc-header .hpc-header-left {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+html body nav.hpc-header .hpc-brand-text-center {
+    position: static !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 20px !important;
+    padding: 0 !important;
+    transform: none !important;
+    text-align: center !important;
+}
+
+html body nav.hpc-header .hpc-brand-text-center .hpc-brand-title {
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+html body nav.hpc-header .hpc-brand-text-center .hpc-brand-subtitle {
+    display: block !important;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+    font-size: 9px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0.7px !important;
+    text-align: center !important;
+}
+
+html body nav.hpc-header .hpc-header-right {
+    flex: 0 0 auto !important;
+    margin-left: 0 !important;
+    justify-content: flex-end !important;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    html body nav.hpc-header .hpc-brand-text-center {
+        margin: 0 10px !important;
+    }
+
+    html body nav.hpc-header .hpc-brand-text-center .hpc-brand-title {
+        font-size: 14px !important;
+    }
+
+    html body nav.hpc-header .hpc-brand-text-center .hpc-brand-subtitle {
+        display: none !important;
+    }
+}
+
+/* Small screens */
+@media (max-width: 650px) {
+    html body nav.hpc-header .hpc-brand-text-center {
+        margin: 0 6px !important;
+    }
+
+    html body nav.hpc-header .hpc-brand-text-center .hpc-brand-title {
+        font-size: 11px !important;
+        white-space: normal !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   HPC THEME TOGGLE — SLIDING SWITCH
+========================================================= */
+
+html body nav.hpc-header button#theme-toggle.hpc-theme-button {
+    position: relative !important;
+
+    width: 64px !important;
+    min-width: 64px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+
+    border: 1px solid rgba(0, 217, 255, 0.35) !important;
+    border-radius: 999px !important;
+
+    background: linear-gradient(
+        135deg,
+        #071426,
+        #153B5B
+    ) !important;
+
+    box-shadow:
+        inset 0 0 10px rgba(0, 217, 255, 0.08),
+        0 0 14px rgba(0, 217, 255, 0.08) !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease !important;
+}
+
+/* Moving circular thumb and icon */
+html body nav.hpc-header button#theme-toggle.hpc-theme-button > .theme-icon {
+    position: absolute !important;
+
+    top: 50% !important;
+    left: 3px !important;
+
+    width: 28px !important;
+    height: 28px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border-radius: 50% !important;
+
+    background: linear-gradient(
+        135deg,
+        #E7FCFF,
+        #86E9FF
+    ) !important;
+
+    color: #12334B !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.25),
+        0 0 10px rgba(0, 217, 255, 0.18) !important;
+
+    transform: translateY(-50%) !important;
+
+    transition:
+        left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease,
+        color 0.3s ease !important;
+}
+
+/* LIGHT THEME: move the thumb to the right */
+html[data-theme="light"] body nav.hpc-header
+button#theme-toggle.hpc-theme-button > .theme-icon {
+    left: calc(100% - 31px) !important;
+
+    background: linear-gradient(
+        135deg,
+        #147AFF,
+        #7B4DFF
+    ) !important;
+
+    color: #FFFFFF !important;
+
+    box-shadow:
+        0 2px 8px rgba(20, 122, 255, 0.25),
+        0 0 10px rgba(20, 122, 255, 0.12) !important;
+}
+
+/* Light theme track */
+html[data-theme="light"] body nav.hpc-header
+button#theme-toggle.hpc-theme-button {
+    background: linear-gradient(
+        135deg,
+        #EAF5FF,
+        #D8E9FC
+    ) !important;
+
+    border-color: rgba(20, 122, 255, 0.30) !important;
+
+    box-shadow:
+        inset 0 0 8px rgba(20, 122, 255, 0.05),
+        0 0 12px rgba(20, 122, 255, 0.06) !important;
+}
+
+/* Hover effects */
+html body nav.hpc-header button#theme-toggle.hpc-theme-button:hover {
+    border-color: #00D9FF !important;
+
+    box-shadow:
+        0 0 16px rgba(0, 217, 255, 0.20) !important;
+}
+
+/* Keep the thumb movement smooth when hovered */
+html body nav.hpc-header
+button#theme-toggle.hpc-theme-button:hover > .theme-icon {
+    transform: translateY(-50%) scale(1.04) !important;
+}
+
+/* Keyboard accessibility */
+html body nav.hpc-header
+button#theme-toggle.hpc-theme-button:focus-visible {
+    outline: 2px solid #00D9FF !important;
+    outline-offset: 3px !important;
+}
+
+
+
+
+
+
+/* =========================================
+   HPC SIDEBAR — INCREASE MENU FONT SIZE
+   ========================================= */
+
+/* Main navigation labels */
+html body #side-nav.hpc-sidebar .hpc-nav-item .hpc-nav-text {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    font-weight: 550 !important;
+}
+
+/* Navigation section headings: CORE, LEARNING, FACULTY, etc. */
+html body #side-nav.hpc-sidebar .hpc-nav-label {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 1.2px !important;
+}
+
+/* User role: ADMINISTRATOR, LECTURER, STUDENT */
+html body #side-nav.hpc-sidebar .hpc-user-role {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+/* Logged-in user's name */
+html body #side-nav.hpc-sidebar .hpc-user-name {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    font-weight: 650 !important;
+}
+
+/* Sidebar brand text */
+html body #side-nav.hpc-sidebar .hpc-sidebar-brand-text > span {
+    font-size: 14px !important;
+}
+
+html body #side-nav.hpc-sidebar .hpc-sidebar-brand-text > small {
+    font-size: 10px !important;
+}
+
+/* Slightly increase the menu item's vertical spacing */
+html body #side-nav.hpc-sidebar .hpc-nav-item > a {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    html body #side-nav.hpc-sidebar .hpc-nav-item .hpc-nav-text {
+        font-size: 15px !important;
+    }
+}
