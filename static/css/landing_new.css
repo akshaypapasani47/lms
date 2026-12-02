@@ -15466,3 +15466,524 @@ body {
         padding-right: 14px;
     }
 }
+
+
+
+/* =========================================================
+   LANDING PAGE — EXTRA COMPACT SPACING
+   ========================================================= */
+
+.new-landing-page .platform-core-section,
+.new-landing-page .code-engine-section,
+.new-landing-page .multilingual-section,
+.new-landing-page .assessment-intelligence-section,
+.new-landing-page .final-cta-section {
+    min-height: auto !important;
+    padding: 42px 5% 36px !important;
+}
+
+/* Reduce gaps between headings and content */
+.new-landing-page .platform-heading,
+.new-landing-page .code-engine-heading,
+.new-landing-page .multilingual-header,
+.new-landing-page .assessment-section-header {
+    margin-bottom: 18px !important;
+}
+
+/* Compact hero */
+.new-landing-page .hpc-hero {
+    min-height: 620px;
+    padding: 45px 6%;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    .new-landing-page .platform-core-section,
+    .new-landing-page .code-engine-section,
+    .new-landing-page .multilingual-section,
+    .new-landing-page .assessment-intelligence-section,
+    .new-landing-page .final-cta-section {
+        padding: 34px 22px 30px !important;
+    }
+
+    .new-landing-page .platform-module {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .new-landing-page .platform-system {
+        padding-bottom: 0 !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .new-landing-page .platform-core-section,
+    .new-landing-page .code-engine-section,
+    .new-landing-page .multilingual-section,
+    .new-landing-page .assessment-intelligence-section,
+    .new-landing-page .final-cta-section {
+        padding: 28px 16px 26px !important;
+    }
+
+    .new-landing-page .platform-heading,
+    .new-landing-page .code-engine-heading,
+    .new-landing-page .multilingual-header,
+    .new-landing-page .assessment-section-header {
+        margin-bottom: 14px !important;
+    }
+
+    .new-landing-page .hpc-hero {
+        min-height: auto;
+        padding: 48px 18px 30px;
+    }
+
+    .new-landing-page .hero-content h1 {
+        font-size: clamp(2rem, 8vw, 2.6rem);
+        line-height: 1.08;
+    }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+    .new-landing-page .platform-core-section,
+    .new-landing-page .code-engine-section,
+    .new-landing-page .multilingual-section,
+    .new-landing-page .assessment-intelligence-section,
+    .new-landing-page .final-cta-section {
+        padding: 24px 12px 22px !important;
+    }
+}
+
+
+
+/* =========================================================
+   LANDING PAGE — INTERNAL CONTENT SPACING REDUCTION
+   ========================================================= */
+
+/* 1. PLATFORM CORE */
+.new-landing-page .platform-heading {
+    margin-bottom: 28px !important;
+}
+
+.new-landing-page .platform-heading p {
+    margin-top: 12px !important;
+}
+
+.new-landing-page .platform-capabilities {
+    margin-top: 28px !important;
+    padding: 12px 16px !important;
+}
+
+.new-landing-page .platform-statement {
+    margin-top: 24px !important;
+}
+
+.new-landing-page .platform-module {
+    gap: 12px !important;
+    padding: 17px !important;
+}
+
+/* 2. CODE EXECUTION */
+.new-landing-page .code-engine-heading {
+    margin-bottom: 26px !important;
+}
+
+.new-landing-page .code-engine-heading p {
+    margin-top: 12px !important;
+}
+
+.new-landing-page .code-engine-system-label {
+    margin-top: 24px !important;
+}
+
+.new-landing-page .execution-information {
+    margin-top: 14px !important;
+}
+
+/* 3. MULTILINGUAL CONTENT */
+.new-landing-page .multilingual-header {
+    margin-bottom: 24px !important;
+}
+
+.new-landing-page .multilingual-header p {
+    margin-top: 12px !important;
+}
+
+.new-landing-page .language-pipeline {
+    margin-top: 28px !important;
+    gap: 12px !important;
+}
+
+.new-landing-page .multilingual-capabilities {
+    margin-top: 28px !important;
+    gap: 10px !important;
+}
+
+.new-landing-page .multilingual-footer {
+    margin-top: 24px !important;
+}
+
+/* 4. ASSESSMENT */
+.new-landing-page .assessment-section-header {
+    margin-bottom: 28px !important;
+}
+
+.new-landing-page .assessment-section-header p {
+    margin-top: 12px !important;
+}
+
+.new-landing-page .assessment-question-types {
+    margin: 16px 0 !important;
+    gap: 8px !important;
+}
+
+.new-landing-page .assessment-capabilities {
+    margin-top: 28px !important;
+}
+
+.new-landing-page .assessment-capability {
+    padding: 16px 14px !important;
+}
+
+.new-landing-page .assessment-section-footer {
+    margin-top: 22px !important;
+}
+
+/* 5. FINAL CTA */
+.new-landing-page .final-cta-container {
+    gap: 14px !important;
+}
+
+/* 6. MOBILE — EVEN TIGHTER INTERNAL SPACING */
+@media (max-width: 700px) {
+
+    .new-landing-page .platform-heading,
+    .new-landing-page .code-engine-heading,
+    .new-landing-page .multilingual-header,
+    .new-landing-page .assessment-section-header {
+        margin-bottom: 18px !important;
+    }
+
+    .new-landing-page .platform-capabilities,
+    .new-landing-page .platform-statement,
+    .new-landing-page .language-pipeline,
+    .new-landing-page .multilingual-capabilities,
+    .new-landing-page .multilingual-footer,
+    .new-landing-page .assessment-capabilities,
+    .new-landing-page .assessment-section-footer {
+        margin-top: 18px !important;
+    }
+
+    .new-landing-page .platform-module {
+        padding: 15px !important;
+    }
+
+    .new-landing-page .language-pipeline {
+        row-gap: 18px !important;
+    }
+
+    .new-landing-page .assessment-question-panel,
+    .new-landing-page .assessment-submission-panel,
+    .new-landing-page .assessment-test-engine,
+    .new-landing-page .assessment-result-panel {
+        padding: 15px !important;
+    }
+}
+
+
+
+/* =========================================================
+   LANDING PAGE — ULTRA COMPACT LAYOUT
+   ========================================================= */
+
+/* Reduce spacing between all main sections */
+.new-landing-page .platform-core-section,
+.new-landing-page .code-engine-section,
+.new-landing-page .multilingual-section,
+.new-landing-page .assessment-intelligence-section,
+.new-landing-page .final-cta-section {
+    padding-top: 28px !important;
+    padding-bottom: 24px !important;
+    min-height: auto !important;
+}
+
+/* Reduce heading-to-content spacing */
+.new-landing-page .platform-heading,
+.new-landing-page .code-engine-heading,
+.new-landing-page .multilingual-header,
+.new-landing-page .assessment-section-header {
+    margin-bottom: 12px !important;
+}
+
+.new-landing-page .platform-heading p,
+.new-landing-page .code-engine-heading p,
+.new-landing-page .multilingual-header p,
+.new-landing-page .assessment-section-header p {
+    margin-top: 8px !important;
+    line-height: 1.6 !important;
+}
+
+/* Platform content */
+.new-landing-page .platform-system {
+    margin-top: 0 !important;
+}
+
+.new-landing-page .platform-module {
+    padding: 13px !important;
+    gap: 10px !important;
+}
+
+.new-landing-page .platform-capabilities {
+    margin-top: 16px !important;
+    padding: 9px 12px !important;
+}
+
+.new-landing-page .platform-statement {
+    margin-top: 14px !important;
+}
+
+/* Code execution */
+.new-landing-page .code-engine-workspace {
+    margin-top: 0 !important;
+}
+
+.new-landing-page .execution-information {
+    margin-top: 10px !important;
+}
+
+.new-landing-page .code-engine-system-label {
+    margin-top: 14px !important;
+}
+
+/* Multilingual content */
+.new-landing-page .language-pipeline {
+    margin-top: 18px !important;
+    gap: 9px !important;
+}
+
+.new-landing-page .multilingual-capabilities {
+    margin-top: 16px !important;
+    gap: 8px !important;
+}
+
+.new-landing-page .multilingual-footer {
+    margin-top: 14px !important;
+}
+
+/* Assessment content */
+.new-landing-page .assessment-question-types {
+    margin: 12px 0 !important;
+    gap: 7px !important;
+}
+
+.new-landing-page .assessment-capabilities {
+    margin-top: 16px !important;
+}
+
+.new-landing-page .assessment-capability {
+    padding: 12px !important;
+}
+
+.new-landing-page .assessment-section-footer {
+    margin-top: 14px !important;
+}
+
+/* Mobile and tablet */
+@media (max-width: 700px) {
+    .new-landing-page .platform-core-section,
+    .new-landing-page .code-engine-section,
+    .new-landing-page .multilingual-section,
+    .new-landing-page .assessment-intelligence-section,
+    .new-landing-page .final-cta-section {
+        padding: 22px 14px 20px !important;
+    }
+
+    .new-landing-page .platform-heading,
+    .new-landing-page .code-engine-heading,
+    .new-landing-page .multilingual-header,
+    .new-landing-page .assessment-section-header {
+        margin-bottom: 10px !important;
+    }
+
+    .new-landing-page .platform-module {
+        padding: 12px !important;
+    }
+
+    .new-landing-page .language-pipeline,
+    .new-landing-page .multilingual-capabilities,
+    .new-landing-page .platform-capabilities,
+    .new-landing-page .assessment-capabilities,
+    .new-landing-page .platform-statement,
+    .new-landing-page .multilingual-footer,
+    .new-landing-page .assessment-section-footer {
+        margin-top: 12px !important;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+    .new-landing-page .platform-core-section,
+    .new-landing-page .code-engine-section,
+    .new-landing-page .multilingual-section,
+    .new-landing-page .assessment-intelligence-section,
+    .new-landing-page .final-cta-section {
+        padding: 18px 11px 18px !important;
+    }
+}
+
+
+
+/* =========================================================
+   FINAL SPACING REFINEMENT — REMAINING AREAS
+   ========================================================= */
+
+/* HERO */
+.new-landing-page .hero-description {
+    margin-top: 14px !important;
+    margin-bottom: 14px !important;
+}
+
+.new-landing-page .hero-tech-list {
+    margin-top: 18px !important;
+    gap: 8px !important;
+}
+
+.new-landing-page .hero-actions {
+    gap: 10px !important;
+}
+
+/* PLATFORM CORE */
+.new-landing-page .platform-heading p {
+    margin-top: 8px !important;
+}
+
+.new-landing-page .platform-capabilities {
+    margin-top: 14px !important;
+}
+
+.new-landing-page .platform-statement {
+    margin-top: 12px !important;
+}
+
+/* ASSESSMENT */
+.new-landing-page .assessment-capabilities {
+    margin-top: 14px !important;
+}
+
+/* MULTILINGUAL */
+.new-landing-page .language-pipeline {
+    margin-top: 16px !important;
+}
+
+.new-landing-page .multilingual-capabilities {
+    margin-top: 14px !important;
+}
+
+.new-landing-page .multilingual-footer {
+    margin-top: 12px !important;
+}
+
+/* FINAL CTA */
+.new-landing-page .final-cta-section {
+    min-height: auto !important;
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .new-landing-page .hero-description {
+        margin: 10px auto !important;
+    }
+
+    .new-landing-page .hero-tech-list {
+        margin-top: 12px !important;
+    }
+
+    .new-landing-page .hpc-visual {
+        height: 320px !important;
+    }
+
+    .new-landing-page .final-cta-section {
+        padding: 20px 14px !important;
+    }
+}
+
+
+/* =====================================================
+   SECTION NEXT ARROW — HERO
+   ===================================================== */
+
+.new-landing-page .hpc-hero .section-next-arrow {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #00D9FF;
+    font-size: 18px;
+    text-decoration: none;
+
+    border: 1px solid rgba(0, 217, 255, 0.45);
+    border-radius: 50%;
+
+    background: rgba(0, 217, 255, 0.07);
+    z-index: 20;
+
+    animation: sectionArrowFloat 1.8s ease-in-out infinite;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.new-landing-page .hpc-hero .section-next-arrow:hover {
+    background: rgba(0, 217, 255, 0.2);
+    border-color: #00D9FF;
+}
+
+@keyframes sectionArrowFloat {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, 7px);
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .new-landing-page .hpc-hero .section-next-arrow {
+        animation: none;
+    }
+}
+
+
+/* MOBILE FIX — CENTER THE LEARNING CORE */
+@media (max-width: 650px) {
+    html body .new-landing-page .platform-core-section .platform-core-node {
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+
+        display: flex !important;
+        margin: 30px auto 25px !important;
+        transform: none !important;
+    }
+}

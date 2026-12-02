@@ -4200,3 +4200,371 @@ html body #side-nav.hpc-sidebar .hpc-nav-item > a {
         font-size: 15px !important;
     }
 }
+
+
+
+/* =========================================================
+   C-DAC LMS — PROFESSIONAL GLOBAL TYPOGRAPHY
+   GitHub-inspired system font stack
+   ========================================================= */
+
+/* Main text elements only */
+html body,
+html body p,
+html body span,
+html body div,
+html body label,
+html body li,
+html body td,
+html body th,
+html body a,
+html body small,
+html body strong,
+html body em,
+html body input,
+html body select,
+html body textarea,
+html body button {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont,
+                 Helvetica, Arial, sans-serif;
+}
+
+/* Body readability */
+html body {
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0.05px;
+}
+
+/* Headings */
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6 {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont,
+                 Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    line-height: 1.35;
+}
+
+html body h1 { font-size: 27px; }
+html body h2 { font-size: 22px; }
+html body h3 { font-size: 18px; }
+html body h4 { font-size: 16px; }
+html body h5 { font-size: 14px; }
+html body h6 { font-size: 13px; }
+
+/* Navigation */
+html body .hpc-sidebar .hpc-nav-text,
+html body .hpc-sidebar .hpc-nav-label,
+html body .hpc-user-name,
+html body .hpc-user-role {
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Buttons */
+html body button,
+html body .btn {
+    font-weight: 600;
+}
+
+/* Tables */
+html body table {
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+/* Code editors — retain monospace fonts */
+html body pre,
+html body code,
+html body pre *,
+html body code *,
+html body .CodeMirror,
+html body .CodeMirror *,
+html body .monaco-editor,
+html body .monaco-editor * {
+    font-family: Consolas, "Courier New", monospace !important;
+}
+
+
+
+/* =========================================================
+   PRESERVE ICON FONTS AND SYMBOLS
+   ========================================================= */
+
+/* Font Awesome */
+html body i.fas,
+html body i.far,
+html body i.fab,
+html body i.fa,
+html body .fa,
+html body [class^="fa-"],
+html body [class*=" fa-"] {
+    font-family: "Font Awesome 6 Free" !important;
+    font-style: normal !important;
+}
+
+/* Font Awesome brands */
+html body .fab,
+html body i.fab {
+    font-family: "Font Awesome 6 Brands" !important;
+}
+
+/* Theme toggle icons */
+html body .theme-icon,
+html body #theme-toggle i {
+    font-family: "Font Awesome 6 Free" !important;
+}
+
+/* Emoji and standalone symbols */
+html body .emoji,
+html body .symbol,
+html body .theme-toggle-emoji {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji",
+                 "Noto Color Emoji", sans-serif !important;
+}
+
+
+
+
+/* ============================================================
+   C-DAC LMS — GLOBAL DESIGN TYPOGRAPHY SYSTEM
+   Consistent typography across ALL LMS pages
+   Professional GitHub-inspired system typography
+   ============================================================ */
+
+/* 1. GLOBAL FONT FAMILY — TEXT ELEMENTS ONLY */
+html body,
+html body p,
+html body span,
+html body div,
+html body a,
+html body li,
+html body label,
+html body td,
+html body th,
+html body input,
+html body select,
+html body textarea,
+html body button {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont,
+                 Helvetica, Arial, sans-serif !important;
+}
+
+/* 2. BASE CONTENT */
+html body {
+    font-size: 15px !important;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* 3. ALL HEADINGS */
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6 {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont,
+                 Helvetica, Arial, sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: normal;
+    margin-top: 0;
+}
+
+/* Fixed heading hierarchy */
+html body h1 {
+    font-size: 26px !important;
+    line-height: 1.4;
+}
+
+html body h2 {
+    font-size: 21px !important;
+    line-height: 1.45;
+}
+
+html body h3 {
+    font-size: 18px !important;
+    line-height: 1.5;
+}
+
+html body h4,
+html body h5,
+html body h6 {
+    font-size: 16px !important;
+    line-height: 1.45;
+}
+
+/* 4. NORMAL CONTENT */
+html body p,
+html body li,
+html body td,
+html body th,
+html body label {
+    font-size: 15px !important;
+    line-height: 1.6;
+}
+
+/* 5. NAVIGATION */
+html body .hpc-nav-text,
+html body .hpc-sidebar a {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+
+/* 6. BUTTONS */
+html body button,
+html body .btn,
+html body input[type="button"],
+html body input[type="submit"] {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* 7. FORMS */
+html body input,
+html body select,
+html body textarea {
+    font-size: 14px !important;
+}
+
+/* 8. TABLES */
+html body table,
+html body table td,
+html body table th {
+    font-size: 14px !important;
+}
+
+/* 9. SECONDARY INFORMATION
+   Minimum readable text size: 14px */
+html body small,
+html body .text-muted {
+    font-size: 14px !important;
+}
+
+/* 10. PRESERVE PROGRAMMING FONTS */
+html body pre,
+html body pre *,
+html body code,
+html body code *,
+html body .CodeMirror,
+html body .CodeMirror *,
+html body .monaco-editor,
+html body .monaco-editor * {
+    font-family: Consolas, "Courier New", monospace !important;
+}
+
+/* Preserve comfortable code readability */
+html body pre,
+html body code {
+    line-height: 1.6;
+}
+
+/* 11. PRESERVE FONT AWESOME ICONS */
+html body i.fas,
+html body i.far,
+html body i.fa,
+html body .fa,
+html body [class^="fa-"],
+html body [class*=" fa-"] {
+    font-family: "Font Awesome 6 Free" !important;
+    font-style: normal !important;
+}
+
+/* Font Awesome brand icons */
+html body i.fab,
+html body .fab {
+    font-family: "Font Awesome 6 Brands" !important;
+}
+
+/* 12. MOBILE — SAME TYPOGRAPHY SCALE */
+@media (max-width: 576px) {
+
+    html body h1 {
+        font-size: 26px !important;
+    }
+
+    html body h2 {
+        font-size: 21px !important;
+    }
+
+    html body h3 {
+        font-size: 18px !important;
+    }
+
+    html body h4,
+    html body h5,
+    html body h6 {
+        font-size: 16px !important;
+    }
+
+    html body {
+        font-size: 15px !important;
+    }
+}
+
+
+
+/* =========================================================
+   VIRTUAL LAB — FIVE SELECTED HEADINGS
+   Slightly larger than global typography
+   ========================================================= */
+
+/* 1. Enter the Compute Era */
+html body .vl-page .vl-hero-title {
+    font-size: 32px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.8px !important;
+}
+
+/* 2–5. Selected section headings */
+html body .vl-page .vl-section-heading h2,
+html body .vl-page .vl-featured-header h2,
+html body .vl-page .vl-all-header h2,
+html body .vl-page .vl-infrastructure-content h2,
+html body .vl-page .vl-final-content h2 {
+    font-size: 25px !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* Featured lab title */
+html body .vl-page .vl-featured-card h3 {
+    font-size: 22px !important;
+    line-height: 1.35 !important;
+    letter-spacing: normal !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+    html body .vl-page .vl-hero-title {
+        font-size: 29px !important;
+    }
+
+    html body .vl-page .vl-section-heading h2,
+    html body .vl-page .vl-featured-header h2,
+    html body .vl-page .vl-all-header h2,
+    html body .vl-page .vl-infrastructure-content h2,
+    html body .vl-page .vl-final-content h2 {
+        font-size: 23px !important;
+    }
+}
+
+
+/* VIRTUAL LAB — NODE IDENTIFIER SIZE */
+html body .vl-page .vlx-node-identifier span {
+    font-size: 8px !important;
+}
+
+html body .vl-page .vlx-node-identifier strong {
+    font-size: 14px !important;
+}
+
+html body .vl-page .vlx-node-identifier small {
+    font-size: 7px !important;
+}
+
